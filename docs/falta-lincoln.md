@@ -34,7 +34,7 @@ Falta só o que precisa do seu login, documento ou cartão. Faça na ordem abaix
    | `META_ES_CONFIG_ID` | `1498830989029972` (não é segredo) |
    | `WHATSAPP_APP_SECRET` | painel do app → Configurações → Básico → Chave secreta do app → **Mostrar** (pede a sua senha) |
    | `WHATSAPP_TOKEN_VERIFICACAO` | rode o comando 1 abaixo e cole |
-   | `ANTHROPIC_API_KEY` | https://console.anthropic.com, numa conta **da Atena**: Settings → API Keys → Create Key |
+   | `ANTHROPIC_API_KEY` | console.anthropic.com da LB (decisão 09/12): workspace **Atena** → Create Key (chave só da Atena) |
    | `GEMINI_API_KEY` | https://aistudio.google.com/apikey, com o Google da Atena → Create API key |
    | `NEXT_PUBLIC_VAPID_PUBLICA` | rode o comando 2 e cole |
    | `VAPID_PRIVADA` | rode o comando 3 e cole |
