@@ -5,8 +5,11 @@ export const MARCA = {
   nome: 'ATENA',
   sobrenome: 'SOLUTION',
   frase: 'Atende, vende e divulga pela sua empresa. 24 horas.',
-  emailContato: 'contato@atenasolution.com.br', // CONFIRMAR: domínio ainda não registrado
-  whatsappVendas: '', // preencher com o número comercial (só dígitos, com 55)
+  emailContato: 'atenasolution@gmail.com', // e-mail da Atena informado pelo Lincoln em 08/12/2026 (trocar por contato@ quando existir)
+  whatsappVendas: '',
+  // Empresa responsável (o mesmo CNPJ da verificação da empresa na Meta — decidido pelo Lincoln em 08/12/2026)
+  razaoSocial: 'LINCOLN HENRIQUE FREITAS DE SOUZA',
+  cnpj: '58.943.847/0001-90', // preencher com o número comercial (só dígitos, com 55)
 };
 
 export const HERO = {

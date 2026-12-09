@@ -11,7 +11,7 @@ export default function Privacidade() {
         <p className="s-sobretitulo">Versão de 08/12/2026</p>
         <h1 className="s-titulo-xl mt-3">Privacidade</h1>
         <div className="s-prosa mt-10">
-          <p>Esta política explica como a ATENA SOLUTION trata dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
+          <p>Esta política explica como a ATENA SOLUTION trata dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018). A Atena é operada por {MARCA.razaoSocial}, CNPJ {MARCA.cnpj}.</p>
           <h2>1. Quem é quem</h2>
           <ul>
             <li><strong>Dados da sua empresa e da sua equipe</strong> (cadastro, login, pagamento): a Atena é a <em>controladora</em>.</li>
@@ -41,7 +41,7 @@ export default function Privacidade() {
           <h2>8. Seus direitos e exclusão de dados</h2>
           <p>Você pode pedir confirmação, acesso, correção, exportação, anonimização ou exclusão dos dados, e revogar consentimentos. Clientes finais da sua empresa podem exercer esses direitos com a sua empresa, e nós ajudamos no que for preciso. Como pedir a exclusão: veja <a href="/exclusao-de-dados" className="underline">Exclusão de dados</a>.</p>
           <h2>9. Contato</h2>
-          <p>Encarregado de dados (DPO): {MARCA.emailContato}. [PREENCHER: nome do encarregado]</p>
+          <p>Encarregado de dados (DPO): Lincoln Henrique, {MARCA.emailContato}.</p>
         </div>
       </div>
     </section>

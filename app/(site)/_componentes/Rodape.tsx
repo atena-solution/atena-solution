@@ -36,7 +36,7 @@ export function Rodape() {
         </div>
       </div>
       <div className="s-container flex flex-col gap-2 py-6 text-xs s-texto-3 md:flex-row md:justify-between" style={{ borderTop: '1px solid var(--s-borda)' }}>
-        <span>© {new Date().getFullYear()} ATENA SOLUTION. Todos os direitos reservados.</span>
+        <span>© {new Date().getFullYear()} ATENA SOLUTION é uma marca de {MARCA.razaoSocial}, CNPJ {MARCA.cnpj}. Todos os direitos reservados.</span>
         <span>Feito no Brasil.</span>
       </div>
     </footer>

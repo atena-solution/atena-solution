@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Termos de uso' };
 
-// REVISAR COM ADVOGADO (versão 08/12/2026 escrita pela IA; faltam razão social, CNPJ e endereço).
+// REVISAR COM ADVOGADO (versão 08/12/2026 escrita pela IA).
+import { MARCA } from '../_conteudo';
 export default function Termos() {
   return (
     <section className="s-secao">
@@ -10,7 +11,7 @@ export default function Termos() {
         <p className="s-sobretitulo">Versão de 08/12/2026</p>
         <h1 className="s-titulo-xl mt-3">Termos de uso</h1>
         <div className="s-prosa mt-10">
-          <p>Estes termos valem para quem usa a plataforma ATENA SOLUTION (“Atena”). Ao criar uma conta, você concorda com eles em nome da sua empresa.</p>
+          <p>Estes termos valem para quem usa a plataforma ATENA SOLUTION (“Atena”), operada por {MARCA.razaoSocial}, CNPJ {MARCA.cnpj}. Ao criar uma conta, você concorda com eles em nome da sua empresa.</p>
           <h2>1. O que a Atena faz</h2>
           <p>A Atena oferece, por assinatura, as abas Atendimento (assistente de IA no WhatsApp e agenda), Coach de Vendas (gravação, transcrição e análise de reuniões) e Estúdio (geração de imagens, posts e vídeos), além de contatos e funil. Você contrata uma aba ou o pacote.</p>
           <h2>2. Conta e equipe</h2>
@@ -49,7 +50,7 @@ export default function Termos() {
           <h2>9. Mudanças</h2>
           <p>Podemos atualizar estes termos e os preços, avisando com pelo menos 30 dias de antecedência quando a mudança afetar a sua assinatura.</p>
           <h2>10. Foro</h2>
-          <p>Fica eleito o foro da comarca da sede da Atena, salvo regra diferente do Código de Defesa do Consumidor. [PREENCHER: razão social, CNPJ e endereço]</p>
+          <p>Fica eleito o foro da comarca de Caieiras/SP, sede da empresa responsável pela Atena, salvo regra diferente do Código de Defesa do Consumidor.</p>
         </div>
       </div>
     </section>
