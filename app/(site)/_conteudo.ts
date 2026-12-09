@@ -5,7 +5,7 @@ export const MARCA = {
   nome: 'ATENA',
   sobrenome: 'SOLUTION',
   frase: 'Atende, vende e divulga pela sua empresa. 24 horas.',
-  emailContato: 'atenasolution@gmail.com', // e-mail da Atena informado pelo Lincoln em 08/12/2026 (trocar por contato@ quando existir)
+  emailContato: 'solutionatena@gmail.com', // e-mail da Atena (Lincoln corrigiu em 09/12/2026) (trocar por contato@ quando existir)
   whatsappVendas: '',
   // Empresa responsável (o mesmo CNPJ da verificação da empresa na Meta — decidido pelo Lincoln em 08/12/2026)
   razaoSocial: 'LINCOLN HENRIQUE FREITAS DE SOUZA',

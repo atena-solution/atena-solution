@@ -5,12 +5,12 @@ Falta só o que precisa do seu login, documento ou cartão. Faça na ordem abaix
 
 > Importante: tudo isso é da **ATENA**, nunca do portfólio da LB Marketplace. Hoje o seu Facebook só tem o portfólio da LB, então o da Atena precisa ser criado.
 
-1. ~~Criar o portfólio empresarial da Atena~~: **FEITO em 08/12/2026**. Nome "Atena Solution" (a Meta recusou "ATENA SOLUTION" em caixa alta), ID 1779612523145800, admin Lincoln Henrique, e-mail atenasolution@gmail.com.
+1. ~~Criar o portfólio empresarial da Atena~~: **FEITO em 08/12/2026**. Nome "Atena Solution" (a Meta recusou "ATENA SOLUTION" em caixa alta), ID 1779612523145800, admin Lincoln Henrique, e-mail solutionatena@gmail.com.
 
 2. ~~Verificar a empresa~~: **APROVADA em 08/12/2026** (e-mail da Meta; painel mostra "Verificada"). Texto antigo abaixo só pra referência.
    **(antigo) Verificar a empresa** (5 min; a Meta leva de 1 a 5 dias). O Claude deixou o formulário aberto no Chrome (aba Meta Business Suite) com país Brasil, Empresa individual, Tem registro, razão social LINCOLN HENRIQUE FREITAS DE SOUZA e nome comercial Atena Solution.
    - Digite o **CNPJ 58.943.847/0001-90** no primeiro campo (documento do governo: quem digita é você) e clique em **Avançar**.
-   - Confira: endereço Rua Brasilio Del Porto 202, Laranjeiras, Caieiras/SP, 07739-225; telefone +55 11 97451-6613; site **https://www.atenasolution.com.br** (o rodapé já mostra a razão social e o CNPJ, publicado em 08/12); e-mail atenasolution@gmail.com.
+   - Confira: endereço Rua Brasilio Del Porto 202, Laranjeiras, Caieiras/SP, 07739-225; telefone +55 11 97451-6613; site **https://www.atenasolution.com.br** (o rodapé já mostra a razão social e o CNPJ, publicado em 08/12); e-mail solutionatena@gmail.com.
    - Na confirmação, escolha e-mail ou SMS e digite o código. Se pedir documento, suba o cartão CNPJ.
    - Se a aba fechou: https://business.facebook.com/settings → portfólio **Atena Solution** → Central de Segurança → Iniciar verificação.
 
