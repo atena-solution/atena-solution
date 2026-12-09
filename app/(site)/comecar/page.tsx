@@ -146,9 +146,9 @@ function Assistente() {
         {passo === 'whatsapp' && (
           <section>
             <h1 className="s-titulo-l">Conecte o seu WhatsApp</h1>
-            <p className="s-texto-2 mt-3 max-w-xl">Use o mesmo número que seus clientes já conhecem, pela API oficial do WhatsApp (Meta). Leva uns 10 minutos e a gente guia passo a passo. Antes de ligar a IA, você testa tudo no simulador.</p>
+            <p className="s-texto-2 mt-3 max-w-xl">Use o mesmo número que seus clientes já conhecem, pela API oficial do WhatsApp (Meta). É um botão: você entra com o Facebook da empresa, escolhe o número e pronto, uns 2 minutos. Antes de ligar a IA, você testa tudo no simulador.</p>
             <ul className="mt-6 grid gap-2 text-sm">
-              {['Ter acesso ao Facebook da empresa (Gerenciador de Negócios)', 'O número não pode estar em uso no app comum do WhatsApp Business ao mesmo tempo', 'Tenha o celular do número por perto para receber o código'].map((t) => <li key={t} className="flex gap-2.5"><IcoCheck className="s-check" />{t}</li>)}
+              {['Ter acesso ao Facebook da empresa (Gerenciador de Negócios)', 'Pode ser o número que você já usa no app WhatsApp Business (ele continua funcionando no celular) ou um chip novo', 'Um cartão de crédito da empresa: as mensagens do WhatsApp são pagas direto pra Meta, não pra Atena'].map((t) => <li key={t} className="flex gap-2.5"><IcoCheck className="s-check" />{t}</li>)}
             </ul>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <button className="s-btn s-btn-primario" disabled={ocupado} onClick={() => executar(async () => { await avancar('whatsapp', 'feito'); router.push('/configuracoes/whatsapp'); })}>Conectar agora</button>

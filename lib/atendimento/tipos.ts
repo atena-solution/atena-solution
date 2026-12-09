@@ -130,6 +130,18 @@ export interface ConexaoWhatsApp {
   coexistencia?: boolean
   /** PIN de 2 etapas do número registrado pela Atena (cifrado; fica em segredos). */
   pinCifrado?: string
+  /** Modelos que a Atena criou sozinha na WABA da empresa e a situação de cada um na Meta. */
+  modelosMeta?: Partial<Record<ChaveModelo, SituacaoModelo>>
+}
+
+export type ChaveModelo = 'lembrete' | 'recuperacao' | 'avaliacao' | 'retomada'
+
+export interface SituacaoModelo {
+  nome: string
+  /** Situação na Meta: APPROVED, PENDING, REJECTED, PAUSED, DISABLED… ou ERRO (não deu pra criar). */
+  status: string
+  motivo?: string
+  em: string
 }
 
 export interface ItemFila {

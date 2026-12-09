@@ -30,6 +30,7 @@ export function Rodape() {
           <ul className="grid gap-2 text-sm s-texto-2">
             <li><Link href="/termos">Termos de uso</Link></li>
             <li><Link href="/privacidade">Privacidade (LGPD)</Link></li>
+            <li><Link href="/exclusao-de-dados">Exclusão de dados</Link></li>
             <li><a href={`mailto:${MARCA.emailContato}`}>{MARCA.emailContato}</a></li>
           </ul>
         </div>

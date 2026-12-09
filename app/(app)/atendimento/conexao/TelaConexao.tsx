@@ -6,7 +6,7 @@ import { ArrowLeft, Check, Copy, ExternalLink, Plug, ShieldCheck, Unplug } from 
 import { Botao, Campo, Cartao, CabecalhoCartao, CorpoCartao, Esqueleto, Modal, Selo, cx, useToast } from '@/app/ui'
 import { useDados, useSessao } from '@/lib/sessao'
 import { tempoRelativo } from '@/lib/ui/formato'
-import type { ModelosAprovados } from '@/lib/atendimento/tipos'
+import type { ChaveModelo, ModelosAprovados, SituacaoModelo } from '@/lib/atendimento/tipos'
 import { ConectarMeta } from './ConectarMeta'
 
 interface Estado {
@@ -24,7 +24,24 @@ interface Estado {
     nomeVerificado?: string
     conectadoEm: string
     modelos: ModelosAprovados
+    modelosMeta?: Partial<Record<ChaveModelo, SituacaoModelo>>
   }
+}
+
+const ROTULO_MODELO: Record<ChaveModelo, string> = {
+  lembrete: 'Lembrete de horário',
+  recuperacao: 'Recuperar falta',
+  avaliacao: 'Pedido de avaliação',
+  retomada: 'Retomar conversa',
+}
+
+function situacaoModelo(s?: SituacaoModelo): { tom: 'sucesso' | 'atencao' | 'erro' | 'neutro'; texto: string } {
+  if (!s) return { tom: 'neutro', texto: 'Não criado' }
+  if (s.status === 'APPROVED') return { tom: 'sucesso', texto: 'Aprovado' }
+  if (s.status === 'PENDING' || s.status === 'IN_APPEAL') return { tom: 'atencao', texto: 'Em análise na Meta' }
+  if (s.status === 'ERRO') return { tom: 'erro', texto: 'Não deu pra criar' }
+  if (s.status === 'REJECTED') return { tom: 'erro', texto: 'Recusado' }
+  return { tom: 'atencao', texto: s.status }
 }
 
 // Passo a passo do v1 manual (telas da Meta consultadas em 01/11/2026; nomes dos menus podem mudar). CONFIRMAR AO VIVO
@@ -61,6 +78,20 @@ export function TelaConexao() {
   const [modelos, setModelos] = useState<ModelosAprovados | null>(null)
   const [salvando, setSalvando] = useState(false)
   const [desconectar, setDesconectar] = useState(false)
+  const [sincronizando, setSincronizando] = useState(false)
+
+  async function sincronizarModelos(criar: boolean) {
+    setSincronizando(true)
+    try {
+      await api('/api/whatsapp/modelos', { corpo: { criar } })
+      avisar(criar ? 'Modelos enviados pra Meta.' : 'Situação atualizada.', 'sucesso')
+      recarregar()
+    } catch (e) {
+      avisar((e as Error).message, 'erro')
+    } finally {
+      setSincronizando(false)
+    }
+  }
   const podeEditar = sessao?.papel === 'dono' || sessao?.papel === 'gestor'
 
   const m = modelos ?? dados?.conexao?.modelos ?? {}
@@ -145,6 +176,41 @@ export function TelaConexao() {
               <Botao variante="secundario" tamanho="p" icone={<Unplug className="size-4" />} onClick={() => setDesconectar(true)}>
                 Desconectar
               </Botao>
+            )}
+          </CorpoCartao>
+        </Cartao>
+      )}
+
+      {c && (
+        <Cartao>
+          <CabecalhoCartao
+            titulo="Modelos de mensagem"
+            descricao="A Atena cria estes 4 modelos na sua conta da Meta. Eles só são usados quando o cliente não fala com você há mais de 24h. A Meta aprova em até 24h."
+          />
+          <CorpoCartao className="flex flex-col gap-3">
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {(Object.keys(ROTULO_MODELO) as ChaveModelo[]).map((k) => {
+                const s = c.modelosMeta?.[k]
+                const st = situacaoModelo(s)
+                return (
+                  <li key={k} className="flex flex-col gap-1 rounded-xl bg-superficie-2 p-3">
+                    <span className="flex items-center justify-between gap-2 text-sm text-texto">
+                      {ROTULO_MODELO[k]} <Selo tom={st.tom}>{st.texto}</Selo>
+                    </span>
+                    {s?.motivo && <span className="text-xs text-texto-3">{s.motivo}</span>}
+                  </li>
+                )
+              })}
+            </ul>
+            {podeEditar && (
+              <div className="flex flex-wrap gap-2">
+                <Botao variante="secundario" tamanho="p" carregando={sincronizando} onClick={() => sincronizarModelos(true)}>
+                  Criar os que faltam
+                </Botao>
+                <Botao variante="fantasma" tamanho="p" disabled={sincronizando} onClick={() => sincronizarModelos(false)}>
+                  Conferir na Meta
+                </Botao>
+              </div>
             )}
           </CorpoCartao>
         </Cartao>

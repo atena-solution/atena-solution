@@ -15,6 +15,7 @@
 //   contatos, atividades, agendamentos, servicos, profissionais, membros → coleções da Base
 
 import { createHash } from 'node:crypto'
+import { modelosParaEnvio } from '@/lib/integracoes/meta-modelos'
 import type { Banco } from '@/lib/dados/banco'
 import { juntar } from '@/lib/dados/banco'
 import { novoId } from '@/lib/dados/empresa'
@@ -100,7 +101,7 @@ export class RepoBanco implements RepoAtendimento {
     const pub = await this.b.obter<Omit<ConexaoWhatsApp, 'tokenCifrado'>>(this.e(id, 'atendimento', 'conexao'))
     if (!pub) return null
     const seg = await this.b.obter<{ tokenCifrado: string; appSecretCifrado?: string; pinCifrado?: string }>(juntar('segredos', `whatsapp_${id}`))
-    return { ...pub, tokenCifrado: seg?.tokenCifrado ?? '', ...(seg?.appSecretCifrado ? { appSecretCifrado: seg.appSecretCifrado } : {}), ...(seg?.pinCifrado ? { pinCifrado: seg.pinCifrado } : {}) }
+    return { ...pub, modelos: modelosParaEnvio(pub.modelos ?? {}, pub.modelosMeta), tokenCifrado: seg?.tokenCifrado ?? '', ...(seg?.appSecretCifrado ? { appSecretCifrado: seg.appSecretCifrado } : {}), ...(seg?.pinCifrado ? { pinCifrado: seg.pinCifrado } : {}) }
   }
   async salvarConexao(c: ConexaoWhatsApp) {
     const indice = juntar('whatsappNumeros', seguro(c.phoneNumberId))

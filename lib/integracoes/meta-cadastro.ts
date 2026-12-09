@@ -6,12 +6,14 @@
 //   extras: { setup: {}, featureType: 'whatsapp_business_app_onboarding', sessionInfoVersion: '3' } }) —
 //   featureType só pra coexistência. Evento window 'message' (origem *.facebook.com) com type 'WA_EMBEDDED_SIGNUP':
 //   event FINISH (número novo) | FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING (app) | CANCEL | ERROR; data { phone_number_id?, waba_id }.
-//   response.authResponse.code vale 30 s.
+//   response.authResponse.code vale 5 min (doc conferida de novo em 08/12/2026; v5 já existe, v4 continua valendo).
 // - Servidor: GET /oauth/access_token?client_id&client_secret&code → { access_token } (token da empresa);
 //   POST /{waba_id}/subscribed_apps; número novo: POST /{phone_number_id}/register { messaging_product, pin (6 dígitos) }
 //   — coexistência PULA o register; GET /{phone_number_id}?fields=is_on_biz_app,platform_type;
 //   sincronizar (coexistência, 1 vez, até 24 h): POST /{phone_number_id}/smb_app_data { messaging_product, sync_type: 'smb_app_state_sync' | 'history' }.
 // - Limite sem verificação + análise + verificação de acesso: 10 empresas novas a cada 7 dias (depois 200).
+// 08/12/2026: o cliente PRECISA cadastrar forma de pagamento na WABA (sem ela não envia nem recebe); webhook do app deve assinar
+//   messages, account_update, history, smb_app_state_sync, smb_message_echoes, message_template_status_update.
 // CONFIRMAR AO VIVO no 1º cliente.
 
 import { randomInt } from 'node:crypto'
@@ -77,7 +79,7 @@ export async function concluirCadastro(p: PedidoCadastro, f: Fetch = fetch): Pro
   const q = new URLSearchParams({ client_id: cfg.appId!, client_secret: process.env.WHATSAPP_APP_SECRET!, code: p.code })
   const r = await f(`${GRAPH}/${GRAPH_VERSAO}/oauth/access_token?${q}`)
   const j = (await r.json().catch(() => ({}))) as any
-  if (!r.ok || !j?.access_token) throw new Error(`A Meta não liberou o acesso: ${j?.error?.message || `HTTP ${r.status}`}. Comece de novo (o código vale 30 segundos).`)
+  if (!r.ok || !j?.access_token) throw new Error(`A Meta não liberou o acesso: ${j?.error?.message || `HTTP ${r.status}`}. Comece de novo (o código vale 5 minutos).`)
   const token: string = j.access_token
   passos.push({ etapa: 'token', ok: true, msg: 'acesso liberado' })
 

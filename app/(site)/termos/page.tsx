@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Termos de uso' };
 
-// RASCUNHO — revisar com advogado antes de publicar.
+// REVISAR COM ADVOGADO (versão 08/12/2026 escrita pela IA; faltam razão social, CNPJ e endereço).
 export default function Termos() {
   return (
     <section className="s-secao">
       <div className="s-container">
-        <p className="s-sobretitulo">Rascunho · versão de 01/11/2026</p>
+        <p className="s-sobretitulo">Versão de 08/12/2026</p>
         <h1 className="s-titulo-xl mt-3">Termos de uso</h1>
         <div className="s-prosa mt-10">
           <p>Estes termos valem para quem usa a plataforma ATENA SOLUTION (“Atena”). Ao criar uma conta, você concorda com eles em nome da sua empresa.</p>
@@ -21,7 +21,7 @@ export default function Termos() {
           <h2>3. Teste grátis, pagamento e cancelamento</h2>
           <ul>
             <li>O teste grátis dura 7 dias, sem cartão. No fim, é preciso escolher um plano para continuar criando.</li>
-            <li>A cobrança é mensal ou anual, antecipada, feita pelo Asaas (Pix, boleto ou cartão). O plano só é liberado depois que o pagamento é confirmado.</li>
+            <li>A cobrança é mensal ou anual, antecipada, feita pela Perfect Pay (Pix, boleto ou cartão). O plano só é liberado depois que o pagamento é confirmado.</li>
             <li>Se o pagamento atrasar, você recebe aviso e tem 3 dias de carência. Depois, a conta fica só em leitura: nada é apagado, mas a IA para de responder e nada novo é criado até o pagamento.</li>
             <li>Você pode cancelar a qualquer momento pelo painel, sem multa. O acesso continua até o fim do período pago. Não há reembolso proporcional de período já iniciado, salvo o que a lei garantir.</li>
             <li>Créditos do Estúdio não expiram enquanto houver plano ativo e não são convertidos em dinheiro.</li>
@@ -34,7 +34,12 @@ export default function Termos() {
             <li>No Estúdio, use apenas fotos e marcas que você tem direito de usar.</li>
           </ul>
           <h2>5. WhatsApp</h2>
-          <p>A conexão usa a API oficial do WhatsApp (Meta). Você precisa seguir as políticas da Meta, inclusive sobre mensagens fora da janela de 24 horas e envio de modelos aprovados. Custos cobrados pela Meta por conversa, se houver, são da sua empresa.</p>
+          <ul>
+            <li>A conexão usa a API oficial do WhatsApp (WhatsApp Business Platform, da Meta). Ao conectar, você autoriza a Atena a enviar e receber mensagens e a gerenciar os modelos de mensagem da conta do WhatsApp da sua empresa, só para prestar o serviço.</li>
+            <li>Você precisa seguir os Termos e a Política Comercial do WhatsApp, inclusive sobre opt-in dos clientes, mensagens fora da janela de 24 horas e uso de modelos aprovados.</li>
+            <li>As mensagens são cobradas pela Meta, conforme a tabela dela, diretamente no meio de pagamento que a sua empresa cadastrar na conta do WhatsApp. A Atena não cobra nem repassa esses valores.</li>
+            <li>Você pode desconectar o número a qualquer momento pelo painel da Atena ou pelo próprio WhatsApp.</li>
+          </ul>
           <h2>6. Uso proibido</h2>
           <p>Não é permitido usar a Atena para spam, golpes, conteúdo ilegal, discriminação, ou para enviar mensagens a quem não pediu para receber.</p>
           <h2>7. Disponibilidade</h2>

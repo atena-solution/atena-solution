@@ -223,7 +223,7 @@ function corpoEnvio(para: string, c: ConteudoEnvio): Record<string, unknown> {
         template: {
           name: c.nome,
           language: { code: c.idioma },
-          components: c.parametros.length ? [{ type: 'body', parameters: c.parametros.map((text) => ({ type: 'text', text })) }] : [],
+          components: c.parametros.length ? [{ type: 'body', parameters: c.parametros.map((text) => ({ type: 'text', text: parametroModelo(text) })) }] : [],
         },
       }
     case 'imagem':
@@ -234,6 +234,11 @@ function corpoEnvio(para: string, c: ConteudoEnvio): Record<string, unknown> {
 }
 
 export { corpoEnvio as _corpoEnvio }
+
+/** A Meta recusa parâmetro de modelo com quebra de linha, tab ou mais de 4 espaços seguidos (erro 132018). */
+export function parametroModelo(t: string): string {
+  return (t || '-').replace(/\s*[\r\n]+\s*/g, ' · ').replace(/\t/g, ' ').replace(/ {4,}/g, '   ').trim().slice(0, 1024) || '-'
+}
 
 export async function enviar(cred: Credenciais, para: string, conteudo: ConteudoEnvio): Promise<ResultadoEnvio> {
   if (simulando()) {

@@ -3,7 +3,8 @@
 import { rota, corpo } from '@/lib/api/rota'
 import { ErroHttp } from '@/lib/auth/erros'
 import { concluirCadastro, configCadastro, type PedidoCadastro } from '@/lib/integracoes/meta-cadastro'
-import { cifrarToken, depsAtendimento } from '@/lib/atendimento/servidor'
+import { cifrarToken, decifrarToken, depsAtendimento } from '@/lib/atendimento/servidor'
+import { sincronizarModelos } from '@/lib/atendimento/modelos'
 
 export const dynamic = 'force-dynamic'
 
@@ -40,5 +41,16 @@ export const POST = rota(['dono', 'gestor'], async (req, { sessao }) => {
   } catch (e) {
     throw new ErroHttp(400, (e as Error).message)
   }
-  return Response.json({ ok: true, numero: r.numero, nome: r.nome, coexistencia: r.coexistencia, passos: r.passos })
+  // 4 modelos (lembrete, falta, avaliação, retomada) na WABA do cliente. Se falhar, a conexão continua valendo:
+  // a tela mostra e o botão "Criar modelos de novo" tenta outra vez.
+  const passos = [...r.passos]
+  let modelosMeta = undefined
+  try {
+    modelosMeta = (await sincronizarModelos(repo, decifrarToken, sessao.empresaId, true))?.modelosMeta
+    const erros = Object.values(modelosMeta ?? {}).filter((m) => m?.status === 'ERRO')
+    passos.push({ etapa: 'modelos', ok: erros.length === 0, msg: erros.length ? `${erros.length} modelo(s) não criado(s): ${erros[0]?.motivo ?? ''}` : 'modelos de mensagem enviados pra aprovação da Meta' })
+  } catch (e) {
+    passos.push({ etapa: 'modelos', ok: false, msg: (e as Error).message })
+  }
+  return Response.json({ ok: true, numero: r.numero, nome: r.nome, coexistencia: r.coexistencia, passos, modelosMeta })
 })
