@@ -246,3 +246,4 @@ Tudo está marcado `// CONFIRMAR AO VIVO` no código. Em ordem sugerida:
 - Verificação da empresa: formulário aberto, falta o Lincoln digitar o CNPJ e confirmar o código.
 - Falta: configuração do Cadastro Incorporado (o produto WhatsApp ainda não aparece na tela de configuração), webhook (depois do `WHATSAPP_TOKEN_VERIFICACAO` na Vercel) e ícone do app.
 - Aviso do `next build`: Next 16.4.3 tem vulnerabilidade conhecida; atualizar (`next upgrade`) numa rodada separada.
+- 08/12 (noite): verificação da empresa ENVIADA (~2 dias úteis). App integrado como Provedor de Tecnologia independente. Configuração do Login para Empresas "Atena WhatsApp Cadastro" criada: ID 1498830989029972 (= META_ES_CONFIG_ID). Falta testar o Cadastro Incorporado depois das envs na Vercel; se o pop-up não abrir o fluxo do WhatsApp, refazer a configuração pelo "Configurador de cadastro incorporado" do caso de uso (estava em branco em 08/12).

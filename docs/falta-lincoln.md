@@ -7,7 +7,8 @@ Falta só o que precisa do seu login, documento ou cartão. Faça na ordem abaix
 
 1. ~~Criar o portfólio empresarial da Atena~~: **FEITO em 08/12/2026**. Nome "Atena Solution" (a Meta recusou "ATENA SOLUTION" em caixa alta), ID 1779612523145800, admin Lincoln Henrique, e-mail atenasolution@gmail.com.
 
-2. **Verificar a empresa: FALTA SÓ VOCÊ** (5 min; a Meta leva de 1 a 5 dias). O Claude deixou o formulário aberto no Chrome (aba Meta Business Suite) com país Brasil, Empresa individual, Tem registro, razão social LINCOLN HENRIQUE FREITAS DE SOUZA e nome comercial Atena Solution.
+2. ~~Verificar a empresa~~: **ENVIADA em 08/12/2026** (registro LINCOLN HENRIQUE FREITAS DE SOUZA / LB Marketplace, código confirmado pelo Lincoln). A Meta diz ~2 dias úteis. Nada a fazer até lá. Texto antigo abaixo só pra referência.
+   **(antigo) Verificar a empresa** (5 min; a Meta leva de 1 a 5 dias). O Claude deixou o formulário aberto no Chrome (aba Meta Business Suite) com país Brasil, Empresa individual, Tem registro, razão social LINCOLN HENRIQUE FREITAS DE SOUZA e nome comercial Atena Solution.
    - Digite o **CNPJ 58.943.847/0001-90** no primeiro campo (documento do governo: quem digita é você) e clique em **Avançar**.
    - Confira: endereço Rua Brasilio Del Porto 202, Laranjeiras, Caieiras/SP, 07739-225; telefone +55 11 97451-6613; site **https://www.atenasolution.com.br** (o rodapé já mostra a razão social e o CNPJ, publicado em 08/12); e-mail atenasolution@gmail.com.
    - Na confirmação, escolha e-mail ou SMS e digite o código. Se pedir documento, suba o cartão CNPJ.
@@ -17,7 +18,9 @@ Falta só o que precisa do seu login, documento ou cartão. Faça na ordem abaix
    - Configurações básicas: domínio, privacidade, termos, exclusão de dados, categoria e e-mail.
    - Login do Facebook para Empresas: domínio do SDK e redirecionamento.
    - **App marcado como Provedor de Tecnologia** (não tem volta, é o certo pra SaaS).
-   - Falta o **Cadastro Incorporado** (a configuração com WhatsApp). A tela da Meta ainda não mostra o produto WhatsApp: ele aparece depois de abrir o caso de uso "Conectar-se com clientes pelo WhatsApp" (Painel → Personalizar o caso de uso) e, talvez, só com a empresa verificada. O Claude faz isso na próxima rodada e te passa o **ID da configuração**.
+   - **Integração como Provedor de Tecnologia independente** iniciada no caso de uso WhatsApp.
+   - **Configuração do login criada**: "Atena WhatsApp Cadastro", **ID 1498830989029972** (token do usuário do sistema, nunca expira, permissões whatsapp_business_management + whatsapp_business_messaging).
+   - (antigo) Falta o **Cadastro Incorporado** (a configuração com WhatsApp). A tela da Meta ainda não mostra o produto WhatsApp: ele aparece depois de abrir o caso de uso "Conectar-se com clientes pelo WhatsApp" (Painel → Personalizar o caso de uso) e, talvez, só com a empresa verificada. O Claude faz isso na próxima rodada e te passa o **ID da configuração**.
    - O ícone do app ainda não subiu: está em `/private/tmp/claude-501/s/204502018372/scratchpad/atena-icone-1024.png` (Configurações → Básico → Ícone).
 
 4. **Colar as chaves na Vercel** (10 min). Cole direto na Vercel, nunca no chat.
@@ -27,7 +30,7 @@ Falta só o que precisa do seu login, documento ou cartão. Faça na ordem abaix
    | Nome | De onde vem |
    |---|---|
    | `META_APP_ID` | `1213302414595731` (não é segredo) |
-   | `META_ES_CONFIG_ID` | eu te passo quando o Cadastro Incorporado ficar pronto |
+   | `META_ES_CONFIG_ID` | `1498830989029972` (não é segredo) |
    | `WHATSAPP_APP_SECRET` | painel do app → Configurações → Básico → Chave secreta do app → **Mostrar** (pede a sua senha) |
    | `WHATSAPP_TOKEN_VERIFICACAO` | rode o comando 1 abaixo e cole |
    | `ANTHROPIC_API_KEY` | https://console.anthropic.com, numa conta **da Atena**: Settings → API Keys → Create Key |
