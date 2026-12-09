@@ -22,7 +22,7 @@ Falta só o que precisa do seu login, documento ou cartão. Faça na ordem abaix
    - Login do Facebook para Empresas: domínio do SDK e redirecionamento.
    - **App marcado como Provedor de Tecnologia** (não tem volta, é o certo pra SaaS).
    - **Integração como Provedor de Tecnologia independente** iniciada no caso de uso WhatsApp.
-   - **Configuração do login criada**: "Atena WhatsApp Cadastro", **ID 1498830989029972** (token do usuário do sistema, nunca expira, permissões whatsapp_business_management + whatsapp_business_messaging).
+   - **Configuração do login criada**: "Atena WhatsApp Cadastro", **ID 1958637802179433** (token do usuário do sistema, nunca expira, permissões whatsapp_business_management + whatsapp_business_messaging).
    - (antigo) Falta o **Cadastro Incorporado** (a configuração com WhatsApp). A tela da Meta ainda não mostra o produto WhatsApp: ele aparece depois de abrir o caso de uso "Conectar-se com clientes pelo WhatsApp" (Painel → Personalizar o caso de uso) e, talvez, só com a empresa verificada. O Claude faz isso na próxima rodada e te passa o **ID da configuração**.
    - O ícone do app ainda não subiu: está em `/private/tmp/claude-501/s/204502018372/scratchpad/atena-icone-1024.png` (Configurações → Básico → Ícone).
 
@@ -34,7 +34,7 @@ Falta só o que precisa do seu login, documento ou cartão. Faça na ordem abaix
    | Nome | De onde vem |
    |---|---|
    | `META_APP_ID` | `1213302414595731` (não é segredo) |
-   | `META_ES_CONFIG_ID` | `1498830989029972` (não é segredo) |
+   | `META_ES_CONFIG_ID` | `1958637802179433` (não é segredo) |
    | `WHATSAPP_APP_SECRET` | painel do app → Configurações → Básico → Chave secreta do app → **Mostrar** (pede a sua senha) |
    | `WHATSAPP_TOKEN_VERIFICACAO` | rode o comando 1 abaixo e cole |
    | `ANTHROPIC_API_KEY` | console.anthropic.com da LB (decisão 09/12): workspace **Atena** → Create Key (chave só da Atena) |
