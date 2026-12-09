@@ -6,7 +6,7 @@ import { depsAtendimento } from '@/lib/atendimento/servidor'
 
 export const dynamic = 'force-dynamic'
 
-export const GET = rota(undefined, async () => Response.json({ chavePublica: process.env.NEXT_PUBLIC_VAPID_PUBLICA ?? null }))
+export const GET = rota(undefined, async () => Response.json({ chavePublica: process.env.VAPID_PUBLICA ?? process.env.NEXT_PUBLIC_VAPID_PUBLICA ?? null }))
 
 export const POST = rota(undefined, async (req, { sessao }) => {
   const p = await corpo<{ endpoint?: string; keys?: { p256dh?: string; auth?: string } }>(req)

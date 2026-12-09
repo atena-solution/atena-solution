@@ -36,7 +36,7 @@ Falta só o que precisa do seu login, documento ou cartão. Faça na ordem abaix
    | `WHATSAPP_TOKEN_VERIFICACAO` | rode o comando 1 abaixo e cole |
    | `ANTHROPIC_API_KEY` | console.anthropic.com da LB (decisão 09/12): workspace **Atena** → Create Key (chave só da Atena) |
    | `GEMINI_API_KEY` | https://aistudio.google.com/apikey, com o Google da Atena → Create API key |
-   | `NEXT_PUBLIC_VAPID_PUBLICA` | rode o comando 2 e cole |
+   | `VAPID_PUBLICA` | rode o comando 2 e cole (a Vercel não aceitou NEXT_PUBLIC_) |
    | `VAPID_PRIVADA` | rode o comando 3 e cole |
    | `VAPID_ASSUNTO` | `mailto:solutionatena@gmail.com` |
 
