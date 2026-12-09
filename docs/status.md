@@ -264,3 +264,4 @@ Tudo está marcado `// CONFIRMAR AO VIVO` no código. Em ordem sugerida:
 - Os 4 modelos foram criados sozinhos: PENDING na Meta.
 - O formulário avisou "não conseguimos acessar o site" (só aviso; o site responde 200). Cartão pulado: dá pra cadastrar depois no Gerenciador do WhatsApp.
 - Próximo: ligar a IA (treino.ligada=false), mandar mensagem de teste e gravar os 2 vídeos de `docs/meta-analise.md`.
+- 09/12 11:50: 1ª mensagem de teste do Lincoln NÃO chegou (nada no banco; roteamento whatsappNumeros/1547502345117423 ok). App estava "Não publicado" → **app PUBLICADO** (OK do Lincoln). IA ligada (treino.ligada=true). Número "Conectado" no Gerenciador; 4 modelos "Em análise". Configurações básicas do app completas (ícone, URLs, categoria).
