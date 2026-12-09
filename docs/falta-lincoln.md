@@ -7,14 +7,18 @@ Falta só o que precisa do seu login, documento ou cartão. Faça na ordem abaix
 
 1. ~~Criar o portfólio empresarial da Atena~~: **FEITO em 08/12/2026**. Nome "Atena Solution" (a Meta recusou "ATENA SOLUTION" em caixa alta), ID 1779612523145800, admin Lincoln Henrique, e-mail atenasolution@gmail.com.
 
-2. **Verificar a empresa** (10 min pra pedir, a Meta leva de 1 a 5 dias). O botão só aparece depois que o app existe. Use o **CNPJ da LB Marketplace** (decidido em 08/12).
-   - Abra https://business.facebook.com/settings, escolha **ATENA SOLUTION** no topo e vá em **Central de segurança → Iniciar verificação**.
-   - Tenha em mãos o CNPJ, um documento da empresa (cartão CNPJ ou conta no nome dela) e o site www.atenasolution.com.br. O site precisa mostrar a razão social e o CNPJ da LB no rodapé (eu coloco).
+2. **Verificar a empresa: FALTA SÓ VOCÊ** (5 min; a Meta leva de 1 a 5 dias). O Claude deixou o formulário aberto no Chrome (aba Meta Business Suite) com país Brasil, Empresa individual, Tem registro, razão social LINCOLN HENRIQUE FREITAS DE SOUZA e nome comercial Atena Solution.
+   - Digite o **CNPJ 58.943.847/0001-90** no primeiro campo (documento do governo: quem digita é você) e clique em **Avançar**.
+   - Confira: endereço Rua Brasilio Del Porto 202, Laranjeiras, Caieiras/SP, 07739-225; telefone +55 11 97451-6613; site **https://www.atenasolution.com.br** (o rodapé já mostra a razão social e o CNPJ, publicado em 08/12); e-mail atenasolution@gmail.com.
+   - Na confirmação, escolha e-mail ou SMS e digite o código. Se pedir documento, suba o cartão CNPJ.
+   - Se a aba fechou: https://business.facebook.com/settings → portfólio **Atena Solution** → Central de Segurança → Iniciar verificação.
 
-3. **Criar o app** (está quase pronto: o Claude preencheu tudo no Chrome em 08/12, e a Meta parou pedindo a sua senha do Facebook)
-   - Na aba do Chrome, digite a sua senha do Facebook e clique em **Enviar**. Se a aba fechou: https://developers.facebook.com/apps/creation, nome **Atena Solution**, e-mail atenasolution@gmail.com, caso de uso WhatsApp, portfólio Atena Solution.
-   - No caso de uso, escolha **Conectar-se com clientes pelo WhatsApp**. No portfólio, escolha **ATENA SOLUTION** e clique em **Criar app**.
-   - Me avise. As URLs, o webhook e o Cadastro Incorporado eu deixo prontos pelo navegador, devagar, uma coisa por vez (passo a passo em `docs/meta-analise.md`). No fim, eu te passo o **ID da configuração**.
+3. ~~Criar o app~~: **FEITO em 08/12/2026**. App "Atena Solution", ID **1213302414595731**, no portfólio Atena. O Claude já deixou prontos:
+   - Configurações básicas: domínio, privacidade, termos, exclusão de dados, categoria e e-mail.
+   - Login do Facebook para Empresas: domínio do SDK e redirecionamento.
+   - **App marcado como Provedor de Tecnologia** (não tem volta, é o certo pra SaaS).
+   - Falta o **Cadastro Incorporado** (a configuração com WhatsApp). A tela da Meta ainda não mostra o produto WhatsApp: ele aparece depois de abrir o caso de uso "Conectar-se com clientes pelo WhatsApp" (Painel → Personalizar o caso de uso) e, talvez, só com a empresa verificada. O Claude faz isso na próxima rodada e te passa o **ID da configuração**.
+   - O ícone do app ainda não subiu: está em `/private/tmp/claude-501/s/204502018372/scratchpad/atena-icone-1024.png` (Configurações → Básico → Ícone).
 
 4. **Colar as chaves na Vercel** (10 min). Cole direto na Vercel, nunca no chat.
    - Abra https://vercel.com/atena-solution/atena-solution/settings/environment-variables e clique em **Add Environment Variable** para cada linha da tabela.
@@ -22,8 +26,8 @@ Falta só o que precisa do seu login, documento ou cartão. Faça na ordem abaix
 
    | Nome | De onde vem |
    |---|---|
-   | `META_APP_ID` | ID do app, no topo do painel do app |
-   | `META_ES_CONFIG_ID` | eu te passo depois do passo 3 |
+   | `META_APP_ID` | `1213302414595731` (não é segredo) |
+   | `META_ES_CONFIG_ID` | eu te passo quando o Cadastro Incorporado ficar pronto |
    | `WHATSAPP_APP_SECRET` | painel do app → Configurações → Básico → Chave secreta do app → **Mostrar** (pede a sua senha) |
    | `WHATSAPP_TOKEN_VERIFICACAO` | rode o comando 1 abaixo e cole |
    | `ANTHROPIC_API_KEY` | https://console.anthropic.com, numa conta **da Atena**: Settings → API Keys → Create Key |

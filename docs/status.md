@@ -239,3 +239,10 @@ Tudo está marcado `// CONFIRMAR AO VIVO` no código. Em ordem sugerida:
 - **Meta em 08/12:** o Facebook logado só tem o portfólio da LB. A Atena ainda não tem portfólio nem app (não criei nada).
 - **Próximos passos do Lincoln:** `docs/falta-lincoln.md`. Roteiro dos vídeos e justificativas: `docs/meta-analise.md`.
 - **Fica pra depois:** tratar o webhook `account_update` com `PARTNER_REMOVED` (o cliente desconectou pelo app do celular) para marcar a conexão como caída. Hoje as mensagens só param de chegar.
+
+### Meta, 08/12/2026 (tarde)
+- App "Atena Solution" criado (ID 1213302414595731, portfólio 1779612523145800), configurações básicas e Login para Empresas salvos, app marcado como Provedor de Tecnologia.
+- Site: rodapé, termos e privacidade mostram a razão social e o CNPJ (58.943.847/0001-90, o mesmo da LB, decisão do Lincoln) pra verificação da empresa.
+- Verificação da empresa: formulário aberto, falta o Lincoln digitar o CNPJ e confirmar o código.
+- Falta: configuração do Cadastro Incorporado (o produto WhatsApp ainda não aparece na tela de configuração), webhook (depois do `WHATSAPP_TOKEN_VERIFICACAO` na Vercel) e ícone do app.
+- Aviso do `next build`: Next 16.4.3 tem vulnerabilidade conhecida; atualizar (`next upgrade`) numa rodada separada.
