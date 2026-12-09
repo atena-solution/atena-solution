@@ -257,3 +257,10 @@ Tudo está marcado `// CONFIRMAR AO VIVO` no código. Em ordem sugerida:
 - 09/12: empresa emp_mw27pene7yjjaz ("LB MARKETPLACE", dono solutionatena@gmail.com) liberada como paga até 2099-12-31 (cortesia do dono, plano completo, todas as abas) a pedido do Lincoln. Créditos do Estúdio: 20.
 - 09/12: 1º teste do cadastro criou só o portfólio 'Teste Atena' (sem telas do WhatsApp) — a config 1498830989029972 era login comum. Criada a config certa pelo Configurador de cadastro incorporado: **1958637802179433** ('Atena WhatsApp ES', token de usuário do sistema, nunca expira, whatsapp_business_management + messaging). Trocar META_ES_CONFIG_ID na Vercel + Redeploy.
 - 09/12: teste do cadastro: (a) 11 99127-7027 está no portfólio LB como 'LB MARKETPLACE — Aplicativo WhatsApp Business' e ligado à Caixa de Entrada do Business Suite → erro 3441073 (não pode compartilhar com parceiro; precisa desconectar da caixa de entrada). (b) Números no app WhatsApp Business (Lídia, Duda) → erro **3441107** 'app do parceiro não configurado pra números do app WhatsApp Business' = coexistência só libera com Provedor de Tecnologia COMPLETO (etapa 2 'Análise do App' não enviada). Extras do front estão certos (verificador da Meta: v4, cloud_api, WhatsApp Business app onboarding ativado). Caminho: testar com número SEM WhatsApp (chip novo), gravar os 2 vídeos, enviar a Análise do App; depois a coexistência funciona.
+
+## 09/12/2026: primeiro número conectado pelo cadastro incorporado
+- Chip novo +55 11 92766-7661 conectado pelo botão "Conectar número novo" no portfólio **Teste Atena** (não LB).
+- WABA 2266731898061400, phone_number_id 1547502345117423, nome verificado "Atena Solution", coexistência false.
+- Os 4 modelos foram criados sozinhos: PENDING na Meta.
+- O formulário avisou "não conseguimos acessar o site" (só aviso; o site responde 200). Cartão pulado: dá pra cadastrar depois no Gerenciador do WhatsApp.
+- Próximo: ligar a IA (treino.ligada=false), mandar mensagem de teste e gravar os 2 vídeos de `docs/meta-analise.md`.
