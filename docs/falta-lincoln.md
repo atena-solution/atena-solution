@@ -23,7 +23,8 @@ Falta só o que precisa do seu login, documento ou cartão. Faça na ordem abaix
    - (antigo) Falta o **Cadastro Incorporado** (a configuração com WhatsApp). A tela da Meta ainda não mostra o produto WhatsApp: ele aparece depois de abrir o caso de uso "Conectar-se com clientes pelo WhatsApp" (Painel → Personalizar o caso de uso) e, talvez, só com a empresa verificada. O Claude faz isso na próxima rodada e te passa o **ID da configuração**.
    - O ícone do app ainda não subiu: está em `/private/tmp/claude-501/s/204502018372/scratchpad/atena-icone-1024.png` (Configurações → Básico → Ícone).
 
-4. **Colar as chaves na Vercel** (10 min). Cole direto na Vercel, nunca no chat.
+4. ~~Colar as chaves na Vercel~~: **FEITO em 09/12** (faltam só ANTHROPIC/GEMINI/VAPID se ainda não colou). Webhook salvo e campos assinados pelo Claude.
+   **(antigo) Colar as chaves na Vercel** (10 min). Cole direto na Vercel, nunca no chat.
    - Abra https://vercel.com/atena-solution/atena-solution/settings/environment-variables e clique em **Add Environment Variable** para cada linha da tabela.
    - Já estão lá: Firebase, cripto, cron e Perfect Pay.
 
