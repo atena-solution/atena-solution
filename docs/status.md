@@ -266,3 +266,9 @@ Tudo está marcado `// CONFIRMAR AO VIVO` no código. Em ordem sugerida:
 - Próximo: ligar a IA (treino.ligada=false), mandar mensagem de teste e gravar os 2 vídeos de `docs/meta-analise.md`.
 - 09/12 11:50: 1ª mensagem de teste do Lincoln NÃO chegou (nada no banco; roteamento whatsappNumeros/1547502345117423 ok). App estava "Não publicado" → **app PUBLICADO** (OK do Lincoln). IA ligada (treino.ligada=true). Número "Conectado" no Gerenciador; 4 modelos "Em análise". Configurações básicas do app completas (ícone, URLs, categoria).
 - 09/12 12:40: teste ponta a ponta OK depois de publicar o app (mensagem → webhook → IA respondeu em 25 s → Assumir/Devolver funcionam). Vídeos da Análise gravados em `scripts/.tmp/videos/` (fora do git): video1 messaging (80 s) e video2 management (72 s, mostra a janela da Meta sem clicar Continuar — Continuar aceita termos). Gravador de janela: ScreenCaptureKit (scratchpad `gravar.swift`). Detalhes vistos: a Atena mostra `*13:00*` cru (negrito do WhatsApp não é convertido na tela) e o modelo atena_pedido_avaliacao aparece como Marketing no Gerenciador.
+
+## 09/12/2026 — Análise do App (rascunho, não enviado)
+- Envio 1213305827928723: textos em inglês salvos nas 3 permissões (messaging, management, public_profile ✓). Lincoln marcou os aceites.
+- **Vídeos não sobem**: o upload pra `vupload-edge-business.facebook.com` falha no Chrome (`net::ERR_INVALID_REDIRECT`, trava em 0%) — extensão ou rede. Tentar Safari ou outra rede (roteador do celular).
+- Arquivos prontos na Mesa: `atena-video1-mensagens.mp4` (540p, 6,9 MB) e `atena-video2-gestao.mp4` (9,8 MB). Originais em `scripts/.tmp/videos/`.
+- Falta: vídeos, Tratamento de dados (Lincoln decide), Instruções pro analista, "Enviar para análise" (Lincoln).
