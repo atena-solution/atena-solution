@@ -1,4 +1,7 @@
-# O que falta do Lincoln: WhatsApp da Atena (08/12/2026)
+# O que falta do Lincoln: WhatsApp da Atena (atualizado 09/12/2026)
+
+> **09/12: configuração COMPLETA** (Meta verificada, app, cadastro incorporado, webhook, todas as chaves na Vercel, cron a cada 5 min dando 200). Falta: (1) teste de ponta a ponta com um número real; (2) gravar os 2 vídeos e mandar a Análise do App (`docs/meta-analise.md`); (3) advogado revisar privacidade/termos.
+
 
 O código já está pronto. O cliente paga, clica em "Conectar", o número conecta, a Atena cria os 4 modelos de lembrete e a IA responde.
 Falta só o que precisa do seu login, documento ou cartão. Faça na ordem abaixo e me avise ao terminar cada um.
