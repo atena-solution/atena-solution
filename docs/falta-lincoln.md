@@ -5,15 +5,14 @@ Falta só o que precisa do seu login, documento ou cartão. Faça na ordem abaix
 
 > Importante: tudo isso é da **ATENA**, nunca do portfólio da LB Marketplace. Hoje o seu Facebook só tem o portfólio da LB, então o da Atena precisa ser criado.
 
-1. **Criar o portfólio empresarial da Atena** (5 min)
-   - Abra https://business.facebook.com/overview, clique em **Criar portfólio empresarial** e preencha: nome **ATENA SOLUTION**, seu nome e o e-mail solutionatena@gmail.com.
+1. ~~Criar o portfólio empresarial da Atena~~: **FEITO em 08/12/2026**. Nome "Atena Solution" (a Meta recusou "ATENA SOLUTION" em caixa alta), ID 1779612523145800, admin Lincoln Henrique, e-mail atenasolution@gmail.com.
 
-2. **Verificar a empresa** (10 min pra pedir, a Meta leva de 1 a 5 dias)
+2. **Verificar a empresa** (10 min pra pedir, a Meta leva de 1 a 5 dias). O botão só aparece depois que o app existe. Use o **CNPJ da LB Marketplace** (decidido em 08/12).
    - Abra https://business.facebook.com/settings, escolha **ATENA SOLUTION** no topo e vá em **Central de segurança → Iniciar verificação**.
-   - Tenha em mãos o CNPJ, um documento da empresa (cartão CNPJ ou conta no nome dela) e o site www.atenasolution.com.br. Se a Atena ainda não tiver CNPJ próprio, me fala antes.
+   - Tenha em mãos o CNPJ, um documento da empresa (cartão CNPJ ou conta no nome dela) e o site www.atenasolution.com.br. O site precisa mostrar a razão social e o CNPJ da LB no rodapé (eu coloco).
 
-3. **Criar o app** (5 min)
-   - Abra https://developers.facebook.com/apps/creation e preencha o nome **ATENA SOLUTION** e o e-mail solutionatena@gmail.com.
+3. **Criar o app** (está quase pronto: o Claude preencheu tudo no Chrome em 08/12, e a Meta parou pedindo a sua senha do Facebook)
+   - Na aba do Chrome, digite a sua senha do Facebook e clique em **Enviar**. Se a aba fechou: https://developers.facebook.com/apps/creation, nome **Atena Solution**, e-mail atenasolution@gmail.com, caso de uso WhatsApp, portfólio Atena Solution.
    - No caso de uso, escolha **Conectar-se com clientes pelo WhatsApp**. No portfólio, escolha **ATENA SOLUTION** e clique em **Criar app**.
    - Me avise. As URLs, o webhook e o Cadastro Incorporado eu deixo prontos pelo navegador, devagar, uma coisa por vez (passo a passo em `docs/meta-analise.md`). No fim, eu te passo o **ID da configuração**.
 
