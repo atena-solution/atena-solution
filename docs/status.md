@@ -292,3 +292,11 @@ Tudo está marcado `// CONFIRMAR AO VIVO` no código. Em ordem sugerida:
 - Testada com a conta real da LB pelo script local (token do Explorer no Chaves do Mac): gasto, leads, série de 30 dias e 1 sugestão de pausa saíram certos.
 - Código: `lib/trafego/{leitura,repo,servico,servidor}.ts`, `lib/integracoes/meta-ads.ts` (estrutura + login), rotas `app/api/trafego/{central,conexoes,clientes,contas}`. Regras do Firestore: 3 coleções novas, só servidor (`npm run regras`).
 - Falta: (1) criar na Meta a configuração do Login para Empresas com ads_read e pôr `META_ADS_CONFIG_ID` na Vercel; (2) push (segurado até a análise do WhatsApp); (3) análise do app pras permissões de anúncio (depois da do WhatsApp) — sem ela só quem tem papel no app conecta; (4) publicar `firestore.rules`.
+
+## 10/12/2026 — Anúncios entram na mesma Análise do App (decisão do Lincoln)
+- Envio agora com 5 permissões: whatsapp_business_messaging, whatsapp_business_management, public_profile, **ads_read**, **business_management**.
+- Tráfego publicado (commits 2c2f207…6c0d6f4). business_management tem uso: `listarContas` pede `business{id,name}` (portfólio de cada conta) e, sem a permissão (#100), lê sem ele. 491 testes.
+- Config do Login para Empresas **"Atena Ads" = 4832790080285238** (geral, token de usuário do sistema que nunca expira, Contas de anúncios obrigatória com tarefa ANALYZE, ads_read + business_management). Falta `META_ADS_CONFIG_ID` na Vercel + Redeploy.
+- Textos de ads_read (opção "painéis personalizados") e business_management salvos na análise. Faltam: checkbox de concordância (Lincoln), vídeos 3 e 4 (`docs/meta-analise-ads.md`) e **1 chamada de API de teste de cada** (a conexão em Tráfego → Conexões faz; pode levar até 24 h pra aparecer).
+- Upload de vídeo pra Meta trava com a extensão do Claude ligada (CORS/redirect) → subir com a extensão desligada.
+- Na lista do envio tinham entrado também pages_show_list e outras do caso de uso de Marketing API; ficaram só as 5 acima.
