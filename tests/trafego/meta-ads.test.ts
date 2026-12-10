@@ -96,3 +96,19 @@ describe('campos da conta (confirmado ao vivo 10/12/2026)', () => {
     expect(c.business).toEqual({ id: '55', name: 'Clínica Luz' });
   });
 });
+
+describe('trocarCodigo (token de usuário pede redirect_uri)', () => {
+  it('repete com redirect_uri vazio quando a Meta reclama do redirect_uri', async () => {
+    process.env.META_APP_ID = '1'; process.env.META_ADS_CONFIG_ID = '2'; process.env.META_APP_SECRET = 's';
+    const { trocarCodigo } = await import('@/lib/integracoes/meta-ads');
+    const urls: string[] = [];
+    const f = (async (u: URL) => {
+      urls.push(String(u));
+      if (!u.searchParams.has('redirect_uri')) return new Response(JSON.stringify({ error: { message: 'Error validating verification code. Please make sure your redirect_uri is identical' } }), { status: 400 });
+      return new Response(JSON.stringify({ access_token: 'USR' }), { status: 200 });
+    }) as unknown as typeof fetch;
+    expect(await trocarCodigo('codigo_de_teste_123', f)).toBe('USR');
+    expect(urls).toHaveLength(2);
+    expect(new URL(urls[1]).searchParams.get('redirect_uri')).toBe('');
+  });
+});

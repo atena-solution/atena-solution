@@ -253,8 +253,15 @@ export async function trocarCodigo(code: string, f: Fetch = fetch): Promise<stri
   url.searchParams.set('client_id', c.appId);
   url.searchParams.set('client_secret', c.segredo);
   url.searchParams.set('code', code);
-  const r = await f(url);
-  const j = (await r.json().catch(() => ({}))) as { access_token?: string; error?: { message?: string } };
+  // Token de USUÁRIO vindo do FB.login (SDK JS) exige redirect_uri na troca: a Meta aceita vazio ou a URL da página.
+  let r = await f(url);
+  let j = (await r.json().catch(() => ({}))) as { access_token?: string; error?: { message?: string } };
+  for (const ru of ['', 'https://atenasolution.com.br/trafego/conexoes', 'https://atenasolution.com.br/']) {
+    if (j.access_token || !/redirect_uri/i.test(j.error?.message ?? '')) break;
+    url.searchParams.set('redirect_uri', ru);
+    r = await f(url);
+    j = (await r.json().catch(() => ({}))) as typeof j;
+  }
   if (!r.ok || !j.access_token) throw new Error(j.error?.message?.includes('expired') ? 'O código da Meta venceu (5 minutos). Clique em conectar de novo.' : j.error?.message ?? 'A Meta não liberou o acesso.');
   return j.access_token;
 }
