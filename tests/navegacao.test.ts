@@ -4,7 +4,7 @@ import { formatarReais, formatarTelefone, iniciais, normalizarBusca, normalizarT
 
 describe('navegação', () => {
   it('tem as abas na ordem do design', () => {
-    expect(NAVEGACAO.map((i) => i.rotulo)).toEqual(['Início', 'Atendimento', 'Contatos', 'Agenda', 'Coach', 'Estúdio', 'Configurações']);
+    expect(NAVEGACAO.map((i) => i.rotulo)).toEqual(['Início', 'Atendimento', 'Contatos', 'Agenda', 'Coach', 'Estúdio', 'Tráfego', 'Configurações']);
   });
   it('acha o item ativo por prefixo', () => {
     expect(itemAtivo('/contatos/ct-1')?.id).toBe('contatos');

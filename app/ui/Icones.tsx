@@ -6,6 +6,7 @@ import {
   Mic,
   Sparkles,
   Settings,
+  Radar,
   type LucideIcon,
 } from 'lucide-react';
 import type { ItemNavegacao } from '@/lib/navegacao';
@@ -18,5 +19,6 @@ export const ICONES_NAV: Record<ItemNavegacao['icone'], LucideIcon> = {
   agenda: CalendarDays,
   coach: Mic,
   estudio: Sparkles,
+  trafego: Radar,
   configuracoes: Settings,
 };

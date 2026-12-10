@@ -5,11 +5,11 @@ export interface ItemNavegacao {
   rotulo: string;
   href: string;
   /** Nome do ícone lucide (resolvido na tela). */
-  icone: 'inicio' | 'atendimento' | 'contatos' | 'agenda' | 'coach' | 'estudio' | 'configuracoes';
+  icone: 'inicio' | 'atendimento' | 'contatos' | 'agenda' | 'coach' | 'estudio' | 'trafego' | 'configuracoes';
   /** Aba contratável: só aparece liberada se estiver no plano. */
   aba?: AbaContratavel;
   /** Cor de destaque discreta da aba (token Tailwind). */
-  cor?: 'atendimento' | 'coach' | 'estudio';
+  cor?: 'atendimento' | 'coach' | 'estudio' | 'trafego';
   /** Aparece no menu inferior do celular. */
   celular?: boolean;
   /** Só para estes papéis (ex.: o Coach não é da atendente). */
@@ -24,6 +24,8 @@ export const NAVEGACAO: ItemNavegacao[] = [
   { id: 'agenda', rotulo: 'Agenda', href: '/agenda', icone: 'agenda', celular: true },
   { id: 'coach', rotulo: 'Coach', href: '/coach', icone: 'coach', aba: 'coach', cor: 'coach', papeis: ['dono', 'gestor', 'vendedor'] },
   { id: 'estudio', rotulo: 'Estúdio', href: '/estudio', icone: 'estudio', aba: 'estudio', cor: 'estudio' },
+  // Tráfego (Atena Ads, 09/12/2026): ainda sem aba contratável — só dono/gestor enxergam enquanto está em desenho.
+  { id: 'trafego', rotulo: 'Tráfego', href: '/trafego', icone: 'trafego', cor: 'trafego', papeis: ['dono', 'gestor'] },
   { id: 'configuracoes', rotulo: 'Configurações', href: '/configuracoes', icone: 'configuracoes' },
 ];
 

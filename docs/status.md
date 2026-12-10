@@ -272,3 +272,11 @@ Tudo está marcado `// CONFIRMAR AO VIVO` no código. Em ordem sugerida:
 - **Vídeos não sobem**: o upload pra `vupload-edge-business.facebook.com` falha no Chrome (`net::ERR_INVALID_REDIRECT`, trava em 0%) — extensão ou rede. Tentar Safari ou outra rede (roteador do celular).
 - Arquivos prontos na Mesa: `atena-video1-mensagens.mp4` (540p, 6,9 MB) e `atena-video2-gestao.mp4` (9,8 MB). Originais em `scripts/.tmp/videos/`.
 - Falta: vídeos, Tratamento de dados (Lincoln decide), Instruções pro analista, "Enviar para análise" (Lincoln).
+
+## 09/12/2026 — Atena Ads (tráfego pago para agências), fase 0
+- Docs em `docs/trafego/` (plano, modelo de dados, mapa de telas, APIs com status e doc oficial conferida hoje, nome/domínio).
+- Regras puras com testes (`lib/trafego/*`, `tests/trafego/*`): métricas da Meta normalizadas, regras de economia (pausar CPA alto, gasto sem resultado, fadiga, CTR baixo, escalar), farol/nota do cliente, ritmo da verba, anomalias do dia, montagem da Central.
+- Leitura da Meta Marketing API (`lib/integracoes/meta-ads.ts`, v27.0, token no cabeçalho, paginação, freio pelos cabeçalhos de uso) testada com fetch falso — **CONFIRMAR AO VIVO**.
+- Aba **Tráfego** (`/trafego`, só dono/gestor): Central com dados de DEMONSTRAÇÃO (agência e clientes fictícios), outras seções com "em construção". Conferida no navegador (desktop escuro, celular claro, sem rolagem lateral).
+- **Não publicado** (commit local, sem push) pra não aparecer aba nova durante a Análise do App do WhatsApp.
+- Próximo: OK do Lincoln pra 1ª leitura real (conta de anúncio da LB) com token de teste; caso de uso Marketing API no app (ou app separado) e nova Análise do App.
