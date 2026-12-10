@@ -308,3 +308,5 @@ Tudo está marcado `// CONFIRMAR AO VIVO` no código. Em ordem sugerida:
 - Agora: `CONFIGS_TOKEN_USUARIO` em meta-ads.ts → front pede FB.login só com config_id, manda o accessToken; servidor troca por token longo (60 dias, fb_exchange_token).
 - Adicionadas no app (Login para Empresas → Configurações) as URIs sem www: https://atenasolution.com.br/ e /trafego/conexoes + domínio do SDK sem www.
 - Depois da aprovação, voltar META_ADS_CONFIG_ID=4832790080285238 (code + usuário do sistema, não expira).
+- 10/12 14:15: conexão OK (3 contas, portfólio aparece). Cliente demo "Clínica Demo" criado e ligado à conta Atena Solution (act_2175789343822684). Vídeos gravados: `scripts/.tmp/videos/video3-ads_read.mp4` (60 s: Conexões → ligar conta → Central) e `video4-business_management.mp4` (51 s: contas com nome do portfólio + janela da Meta "Escolha as Empresas", sem clicar Continuar). Cópias na Mesa. A conta Atena não tem gasto → a Central mostra R$ 0.
+- Bugs vistos: no formulário de cliente (Tráfego → Clientes) digitar num campo devolve o foco pro "Nome do cliente"; texto "O acesso não expira" fica errado enquanto usar a config de token de usuário (60 dias).
