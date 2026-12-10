@@ -1,7 +1,7 @@
 // Regras de negócio do Tráfego: conectar a Meta, cadastrar clientes, associar contas e montar a Central real.
 // Dependências injetadas (fetch, cifra, relógio) pra testar sem rede. Só LEITURA na Meta.
 
-import { listarContas, quemConectou, situacaoDaConta, trocarCodigo } from '../integracoes/meta-ads';
+import { listarContas, permissoesDoToken, quemConectou, situacaoDaConta, trocarCodigo } from '../integracoes/meta-ads';
 import { montarCentral, type Central, type DadosCliente } from './central';
 import { dadosDoCliente, lerContaMeta, type LeituraConta } from './leitura';
 import { REGRAS_PADRAO } from './regras';
@@ -51,7 +51,8 @@ export async function conectarMeta(repo: RepoTrafego, p: { code: string; uid: st
         passo = 'contas de anúncio (/me/adaccounts)';
         brutas = await listarContas(token, d.f);
       } catch (e) {
-        throw new ErroTrafego(400, `Meta recusou em "${passo}": ${(e as Error).message}`);
+        const escopos = token! ? await permissoesDoToken(token, d.f).catch(() => []) : [];
+        throw new ErroTrafego(400, `Meta recusou em "${passo}": ${(e as Error).message}${escopos.length ? ` (token com: ${escopos.join(', ')})` : ''}`);
       }
     } catch (e) {
       throw e instanceof ErroTrafego ? e : new ErroTrafego(400, (e as Error).message);

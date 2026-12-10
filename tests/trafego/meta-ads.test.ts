@@ -75,6 +75,20 @@ describe('campos da conta (confirmado ao vivo 10/12/2026)', () => {
     expect(pedidos[1]).not.toContain('business');
   });
 
+  it('token de usuário do sistema: me/adaccounts recusa (#200) e as contas vêm de me/assigned_ad_accounts', async () => {
+    const { listarContas } = await import('../../lib/integracoes/meta-ads');
+    const caminhos: string[] = [];
+    const f = (async (u: URL) => {
+      const url = new URL(String(u));
+      caminhos.push(url.pathname);
+      if (url.pathname.endsWith('/me/adaccounts')) return new Response(JSON.stringify({ error: { message: 'Missing Permissions', code: 200 } }), { status: 403 });
+      return new Response(JSON.stringify({ data: [{ id: 'act_9', name: 'Atena Solution', business: { id: '1', name: 'Atena' } }] }), { status: 200 });
+    }) as unknown as typeof fetch;
+    const contas = await listarContas('t', f);
+    expect(contas[0].id).toBe('act_9');
+    expect(caminhos.at(-1)).toMatch(/assigned_ad_accounts$/);
+  });
+
   it('com business_management traz o portfólio de cada conta', async () => {
     const { listarContas } = await import('../../lib/integracoes/meta-ads');
     const f = (async () => new Response(JSON.stringify({ data: [{ id: 'act_1', name: 'CA 1', business: { id: '55', name: 'Clínica Luz' } }] }), { status: 200 })) as unknown as typeof fetch;

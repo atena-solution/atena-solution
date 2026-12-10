@@ -112,15 +112,37 @@ export const CAMPOS_CONTA = 'id,account_id,name,account_status,currency,timezone
 /** Com business_management, a Meta diz de qual portfólio é cada conta (agrupa por cliente da agência). */
 export const CAMPOS_CONTA_COM_PORTFOLIO = `${CAMPOS_CONTA},business{id,name}`;
 
-/** Tenta com o portfólio; se o token não tiver business_management (#100), lê sem ele. */
+const ehPermissao = (e: unknown) => e instanceof ErroMeta && (e.codigo === 100 || e.codigo === 200);
+
+/**
+ * Contas que o token enxerga. Token de usuário comum: `me/adaccounts`. Token de usuário do sistema
+ * (Login para Empresas): as contas vêm em `me/assigned_ad_accounts`. Tenta com o portfólio
+ * (business_management) e, se a Meta recusar (#100/#200), sem ele. CONFIRMAR AO VIVO qual caminho responde.
+ */
 export async function listarContas(token: string, f: Fetch = fetch): Promise<ContaMetaBruta[]> {
-  try {
-    return await todasAsPaginas<ContaMetaBruta>('me/adaccounts', { fields: CAMPOS_CONTA_COM_PORTFOLIO, limit: '100' }, token, f);
-  } catch (e) {
-    // #100 (campo exige business_management) ou #200 (permissão faltando): lê sem o portfólio.
-    if (!(e instanceof ErroMeta) || (e.codigo !== 100 && e.codigo !== 200)) throw e;
-    return todasAsPaginas<ContaMetaBruta>('me/adaccounts', { fields: CAMPOS_CONTA, limit: '100' }, token, f);
+  let ultimo: unknown;
+  for (const caminho of ['me/adaccounts', 'me/assigned_ad_accounts']) {
+    for (const fields of [CAMPOS_CONTA_COM_PORTFOLIO, CAMPOS_CONTA]) {
+      try {
+        return await todasAsPaginas<ContaMetaBruta>(caminho, { fields, limit: '100' }, token, f);
+      } catch (e) {
+        if (!ehPermissao(e)) throw e;
+        ultimo = e;
+      }
+    }
   }
+  throw ultimo;
+}
+
+/** Permissões que o token recebeu (pra mensagem de erro). GET /debug_token com o token do app. */
+export async function permissoesDoToken(token: string, f: Fetch = fetch): Promise<string[]> {
+  const c = configLoginAds();
+  if (!c.appId || !c.segredo) return [];
+  const url = new URL(`${GRAPH}/${META_ADS_VERSAO}/debug_token`);
+  url.searchParams.set('input_token', token);
+  const r = await f(url, { headers: { Authorization: `Bearer ${c.appId}|${c.segredo}` } });
+  const j = (await r.json().catch(() => ({}))) as { data?: { scopes?: string[]; type?: string } };
+  return [...(j.data?.scopes ?? []), ...(j.data?.type ? [`tipo:${j.data.type}`] : [])];
 }
 
 export interface PedidoInsights {
