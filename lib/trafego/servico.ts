@@ -1,7 +1,7 @@
 // Regras de negócio do Tráfego: conectar a Meta, cadastrar clientes, associar contas e montar a Central real.
 // Dependências injetadas (fetch, cifra, relógio) pra testar sem rede. Só LEITURA na Meta.
 
-import { listarContas, permissoesDoToken, quemConectou, situacaoDaConta, trocarCodigo } from '../integracoes/meta-ads';
+import { listarContas, permissoesDoToken, quemConectou, situacaoDaConta, trocarCodigo, tokenLongo } from '../integracoes/meta-ads';
 import { montarCentral, type Central, type DadosCliente } from './central';
 import { dadosDoCliente, lerContaMeta, type LeituraConta } from './leitura';
 import { REGRAS_PADRAO } from './regras';
@@ -33,7 +33,7 @@ const CONTAS_SIMULADAS = [
   { id: 'act_100000000000003', account_id: '100000000000003', name: 'CA - Loja antiga', account_status: 3, currency: 'BRL', timezone_name: 'America/Sao_Paulo' },
 ];
 
-export async function conectarMeta(repo: RepoTrafego, p: { code: string; uid: string }, d: DepsTrafego) {
+export async function conectarMeta(repo: RepoTrafego, p: { code: string; token?: string; uid: string }, d: DepsTrafego) {
   let token: string;
   let dono: { id: string; name?: string };
   let brutas: Awaited<ReturnType<typeof listarContas>>;
@@ -43,9 +43,9 @@ export async function conectarMeta(repo: RepoTrafego, p: { code: string; uid: st
     brutas = CONTAS_SIMULADAS;
   } else {
     try {
-      let passo = 'troca do código';
+      let passo = p.token ? 'token longo' : 'troca do código';
       try {
-        token = await trocarCodigo(p.code, d.f);
+        token = p.token ? await tokenLongo(p.token, d.f) : await trocarCodigo(p.code, d.f);
         passo = 'quem conectou (/me)';
         dono = await quemConectou(token, d.f);
         passo = 'contas de anúncio (/me/adaccounts)';

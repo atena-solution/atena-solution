@@ -302,3 +302,9 @@ Tudo está marcado `// CONFIRMAR AO VIVO` no código. Em ordem sugerida:
 - Na lista do envio tinham entrado também pages_show_list e outras do caso de uso de Marketing API; ficaram só as 5 acima.
 - 10/12 (tarde): conexão com a config de usuário do sistema (4832790080285238) voltou token só com `public_profile` (tipo SYSTEM_USER) → ads_read/business_management estão em **acesso padrão**, que só vale pra pessoa com função no app; usuário do sistema não é pessoa. Criada a config **"Atena Ads Usuario" = 1508779874681076** (token de usuário, ads_read + business_management) pra testar/gravar agora. **Depois da aprovação (acesso avançado), voltar `META_ADS_CONFIG_ID` pra 4832790080285238** (token que não expira). Token de usuário pode vencer: reconectar se a leitura parar.
 - Código: `listarContas` tenta `me/adaccounts` e `me/assigned_ad_accounts` (com e sem portfólio); erro da conexão mostra o passo e as permissões do token (debug_token). Commits e95762e, 8e69139.
+
+### 10/12 — Tráfego: config de token de usuário usa accessToken (não code)
+- Com a config "Atena Ads Usuario" (1508779874681076) o code do FB.login vem amarrado a um redirect_uri interno do SDK → troca falha ("redirect_uri is identical") mesmo com as URIs cadastradas.
+- Agora: `CONFIGS_TOKEN_USUARIO` em meta-ads.ts → front pede FB.login só com config_id, manda o accessToken; servidor troca por token longo (60 dias, fb_exchange_token).
+- Adicionadas no app (Login para Empresas → Configurações) as URIs sem www: https://atenasolution.com.br/ e /trafego/conexoes + domínio do SDK sem www.
+- Depois da aprovação, voltar META_ADS_CONFIG_ID=4832790080285238 (code + usuário do sistema, não expira).

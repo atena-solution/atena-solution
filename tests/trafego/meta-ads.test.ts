@@ -112,3 +112,18 @@ describe('trocarCodigo (token de usuário pede redirect_uri)', () => {
     expect(new URL(urls[1]).searchParams.get('redirect_uri')).toBe('');
   });
 });
+
+describe('tokenLongo (config de token de usuário)', () => {
+  it('troca o token curto por um longo com fb_exchange_token', async () => {
+    process.env.META_APP_ID = '1'; process.env.META_ADS_CONFIG_ID = '1508779874681076'; process.env.META_APP_SECRET = 's';
+    const { tokenLongo, configLoginAds } = await import('@/lib/integracoes/meta-ads');
+    expect(configLoginAds().modo).toBe('token');
+    let pedido: URL | undefined;
+    const f = (async (u: URL) => { pedido = u; return new Response(JSON.stringify({ access_token: 'LONGO' }), { status: 200 }); }) as unknown as typeof fetch;
+    expect(await tokenLongo('EAAcurto_token_de_teste_123', f)).toBe('LONGO');
+    expect(pedido!.searchParams.get('grant_type')).toBe('fb_exchange_token');
+    expect(pedido!.searchParams.get('fb_exchange_token')).toBe('EAAcurto_token_de_teste_123');
+    process.env.META_ADS_CONFIG_ID = '4832790080285238';
+    expect(configLoginAds().modo).toBe('code');
+  });
+});

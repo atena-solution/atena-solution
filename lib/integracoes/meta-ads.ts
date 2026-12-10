@@ -242,7 +242,28 @@ export function configLoginAds() {
   const appId = process.env.META_APP_ID;
   const configId = process.env.META_ADS_CONFIG_ID;
   const segredo = process.env.META_APP_SECRET || process.env.WHATSAPP_APP_SECRET;
-  return { disponivel: !!(appId && configId && segredo), appId, configId, segredo, versao: META_ADS_VERSAO };
+  const modo: 'code' | 'token' = configId && CONFIGS_TOKEN_USUARIO.has(configId) ? 'token' : 'code';
+  return { disponivel: !!(appId && configId && segredo), appId, configId, segredo, versao: META_ADS_VERSAO, modo };
+}
+
+// Configurações de "token de usuário": o FB.login do SDK JS devolve o código com um redirect_uri interno da Meta
+// que não dá pra repetir na troca (erro "redirect_uri is identical"). Nelas o front pega o accessToken direto
+// e o servidor troca por um token longo (60 dias) com grant_type=fb_exchange_token.
+export const CONFIGS_TOKEN_USUARIO = new Set(['1508779874681076']);
+
+export async function tokenLongo(curto: string, f: Fetch = fetch): Promise<string> {
+  const c = configLoginAds();
+  if (!c.appId || !c.segredo) throw new Error('Conexão com a Meta ainda não configurada na Atena.');
+  if (!/^[A-Za-z0-9_\-]{20,2000}$/.test(curto)) throw new Error('Acesso da Meta inválido. Clique em conectar de novo.');
+  const url = new URL(`${GRAPH}/${META_ADS_VERSAO}/oauth/access_token`);
+  url.searchParams.set('grant_type', 'fb_exchange_token');
+  url.searchParams.set('client_id', c.appId);
+  url.searchParams.set('client_secret', c.segredo);
+  url.searchParams.set('fb_exchange_token', curto);
+  const r = await f(url);
+  const j = (await r.json().catch(() => ({}))) as { access_token?: string; error?: { message?: string } };
+  if (!r.ok || !j.access_token) throw new Error(j.error?.message ?? 'A Meta não liberou o acesso.');
+  return j.access_token;
 }
 
 export async function trocarCodigo(code: string, f: Fetch = fetch): Promise<string> {

@@ -9,7 +9,7 @@ import { useDados, useSessao } from '@/lib/sessao';
 import type { ClienteTrafego, ConexaoTrafego, ContaAnuncio } from '@/lib/trafego/tipos';
 
 interface Tela {
-  config: { disponivel: boolean; simulado: boolean; appId: string | null; configId: string | null; versao: string };
+  config: { disponivel: boolean; simulado: boolean; appId: string | null; configId: string | null; versao: string; modo?: 'code' | 'token' };
   conexoes: ConexaoTrafego[];
   contas: ContaAnuncio[];
   clientes: ClienteTrafego[];
@@ -67,17 +67,23 @@ export default function ConexoesTrafego() {
     setConectando(true);
     try {
       let code = 'simulado';
+      let token = '';
       if (!config.simulado) {
         if (!config.disponivel || !config.appId || !config.configId) throw new Error('A conexão com a Meta ainda está sendo liberada. Fale com a Atena.');
         await carregarSdk(config.appId, config.versao);
-        code = await new Promise<string>((ok, falhou) => {
+        const porToken = config.modo === 'token';
+        const obtido = await new Promise<string>((ok, falhou) => {
           window.FB.login(
-            (resp: { authResponse?: { code?: string } }) => (resp?.authResponse?.code ? ok(resp.authResponse.code) : falhou(new Error('Conexão cancelada.'))),
-            { config_id: config.configId, response_type: 'code', override_default_response_type: true },
+            (resp: { authResponse?: { code?: string; accessToken?: string } }) => {
+              const v = porToken ? resp?.authResponse?.accessToken : resp?.authResponse?.code;
+              return v ? ok(v) : falhou(new Error('Conexão cancelada.'));
+            },
+            porToken ? { config_id: config.configId } : { config_id: config.configId, response_type: 'code', override_default_response_type: true },
           );
         });
+        if (porToken) { token = obtido; code = ''; } else code = obtido;
       }
-      const r = await api<{ conexao: ConexaoTrafego; contas: number }>('/api/trafego/conexoes', { corpo: { code } });
+      const r = await api<{ conexao: ConexaoTrafego; contas: number }>('/api/trafego/conexoes', { corpo: token ? { token } : { code } });
       avisar(`Meta conectada: ${r.contas} conta${r.contas === 1 ? '' : 's'} de anúncio encontrada${r.contas === 1 ? '' : 's'}.`, 'sucesso');
       recarregar();
     } catch (e) {
