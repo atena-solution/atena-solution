@@ -117,7 +117,8 @@ export async function listarContas(token: string, f: Fetch = fetch): Promise<Con
   try {
     return await todasAsPaginas<ContaMetaBruta>('me/adaccounts', { fields: CAMPOS_CONTA_COM_PORTFOLIO, limit: '100' }, token, f);
   } catch (e) {
-    if (!(e instanceof ErroMeta) || e.codigo !== 100) throw e;
+    // #100 (campo exige business_management) ou #200 (permissão faltando): lê sem o portfólio.
+    if (!(e instanceof ErroMeta) || (e.codigo !== 100 && e.codigo !== 200)) throw e;
     return todasAsPaginas<ContaMetaBruta>('me/adaccounts', { fields: CAMPOS_CONTA, limit: '100' }, token, f);
   }
 }

@@ -43,11 +43,18 @@ export async function conectarMeta(repo: RepoTrafego, p: { code: string; uid: st
     brutas = CONTAS_SIMULADAS;
   } else {
     try {
-      token = await trocarCodigo(p.code, d.f);
-      dono = await quemConectou(token, d.f);
-      brutas = await listarContas(token, d.f);
+      let passo = 'troca do código';
+      try {
+        token = await trocarCodigo(p.code, d.f);
+        passo = 'quem conectou (/me)';
+        dono = await quemConectou(token, d.f);
+        passo = 'contas de anúncio (/me/adaccounts)';
+        brutas = await listarContas(token, d.f);
+      } catch (e) {
+        throw new ErroTrafego(400, `Meta recusou em "${passo}": ${(e as Error).message}`);
+      }
     } catch (e) {
-      throw new ErroTrafego(400, (e as Error).message);
+      throw e instanceof ErroTrafego ? e : new ErroTrafego(400, (e as Error).message);
     }
   }
   const conexaoId = `meta_${dono.id}`;
