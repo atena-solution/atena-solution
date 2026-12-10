@@ -280,3 +280,8 @@ Tudo está marcado `// CONFIRMAR AO VIVO` no código. Em ordem sugerida:
 - Aba **Tráfego** (`/trafego`, só dono/gestor): Central com dados de DEMONSTRAÇÃO (agência e clientes fictícios), outras seções com "em construção". Conferida no navegador (desktop escuro, celular claro, sem rolagem lateral).
 - **Não publicado** (commit local, sem push) pra não aparecer aba nova durante a Análise do App do WhatsApp.
 - Próximo: OK do Lincoln pra 1ª leitura real (conta de anúncio da LB) com token de teste; caso de uso Marketing API no app (ou app separado) e nova Análise do App.
+
+### 10/12/2026 — Atena Ads: primeira leitura real da Meta
+- OK do Lincoln só pra leitura. 3 chamadas GET espaçadas (contas + insights por dia + por campanha). Nenhuma escrita.
+- Código (`lerInsights`, `listarContas`, `metricasDaMeta`) bateu com o formato real; único ajuste: tirar o campo `business` (exige business_management). Detalhes em `docs/trafego/apis.md`.
+- Falta: tela de conexão (Login do Facebook para Empresas) e análise do app pras permissões de anúncio (depois da do WhatsApp). Push segurado até a análise do WhatsApp sair.

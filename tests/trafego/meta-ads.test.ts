@@ -53,3 +53,10 @@ describe('Meta Ads (leitura, fetch falso)', () => {
     expect(situacaoDaConta(undefined)).toBe('desconhecida');
   });
 });
+
+describe('campos da conta (confirmado ao vivo 10/12/2026)', () => {
+  it('não pede `business`, que exige business_management', async () => {
+    const { CAMPOS_CONTA } = await import('../../lib/integracoes/meta-ads');
+    expect(CAMPOS_CONTA.split(',')).not.toContain('business');
+  });
+});

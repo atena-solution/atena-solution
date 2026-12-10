@@ -2,7 +2,7 @@
 // Doc oficial conferida em 09/12/2026 (ver docs/trafego/apis.md):
 // - Insights: GET /{act_id|campaign|adset|ad}/insights?fields=…&level=…&time_increment=1&date_preset=…
 //   https://developers.facebook.com/docs/marketing-api/insights
-// - Contas: GET /me/adaccounts?fields=id,name,account_status,currency,timezone_name,business — CONFIRMAR AO VIVO
+// - Contas: GET /me/adaccounts?fields=id,account_id,name,account_status,currency,timezone_name — CONFIRMADO AO VIVO 10/12/2026 (sem `business`)
 // - Limites: ler o cabeçalho X-Business-Use-Case / X-Ad-Account-Usage e frear perto de 75%.
 //   https://developers.facebook.com/docs/marketing-api/overview/rate-limiting
 // Escrita (pausar/orçamento) NÃO existe aqui: entra só depois do Acesso Avançado e do OK do Lincoln.
@@ -106,8 +106,11 @@ export function situacaoDaConta(status?: number): ContaAnuncio['situacao'] {
   return 'desconhecida';
 }
 
+// Confirmado ao vivo (10/12/2026): o campo `business` exige business_management (#100). Só com ads_read, fica de fora.
+export const CAMPOS_CONTA = 'id,account_id,name,account_status,currency,timezone_name';
+
 export async function listarContas(token: string, f: Fetch = fetch): Promise<ContaMetaBruta[]> {
-  return todasAsPaginas<ContaMetaBruta>('me/adaccounts', { fields: 'id,account_id,name,account_status,currency,timezone_name,business', limit: '100' }, token, f);
+  return todasAsPaginas<ContaMetaBruta>('me/adaccounts', { fields: CAMPOS_CONTA, limit: '100' }, token, f);
 }
 
 export interface PedidoInsights {

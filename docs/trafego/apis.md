@@ -42,3 +42,10 @@ Doc oficial conferida em **09/12/2026**. Tudo que ainda não foi chamado ao vivo
 - Autorização: link → `auth_code` (1 h, uso único) → `POST /oauth2/access_token/` → token de longa duração (não expira, revogável) + `advertiser_ids`. Business Center também autoriza.
 - Relatório: `/report/integrated/get/` (síncrono) ou `/report/task/create/` (assíncrono). Limite inicial 10 QPS / 600 QPM.
 - Páginas do TikTok carregam por JS: fatos vieram dos trechos oficiais → **CONFIRMAR AO VIVO**.
+
+## Confirmado ao vivo — Meta (10/12/2026, só leitura, token ads_read do Graph API Explorer)
+- Caso de uso "Criar e gerenciar anúncios com a API de Marketing" adicionado ao app 1213302414595731. Nível de acesso: **Limitado** (precisa de 500 chamadas em 15 dias com < 15% de erro pra pedir o Completo).
+- `GET /me/adaccounts`: `id`, `account_id`, `name`, `account_status`, `currency`, `timezone_name` funcionam com ads_read. **`business` dá erro #100 (exige business_management)**: tirado da leitura padrão (`CAMPOS_CONTA`).
+- `GET /{act}/insights` com `fields=spend,impressions,reach,clicks,inline_link_clicks,actions,action_values`, `level=account|campaign`, `date_preset=last_7d`, `time_increment=1`: números chegam como **string**; `actions`/`action_values` em lista `{action_type, value}`. Soma por dia = total da conta.
+- `action_type` vistos numa conta de leads: `lead`, `offsite_conversion.fb_pixel_lead`, `onsite_web_lead`, `initiate_checkout`/`omni_initiated_checkout` (com valor em `action_values`), `onsite_conversion.messaging_conversation_started_7d`, `link_click`, `landing_page_view`, `video_view`, `post_engagement`. Mesmo evento vem repetido com nomes diferentes (`lead` = `fb_pixel_lead` = `onsite_web_lead`), por isso `TIPOS_ACAO` pega só o primeiro que existir.
+- Uso de limite nos cabeçalhos: ~0,01% por chamada.
