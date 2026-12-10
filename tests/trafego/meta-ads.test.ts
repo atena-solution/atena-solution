@@ -55,8 +55,30 @@ describe('Meta Ads (leitura, fetch falso)', () => {
 });
 
 describe('campos da conta (confirmado ao vivo 10/12/2026)', () => {
-  it('não pede `business`, que exige business_management', async () => {
+  it('leitura básica não pede `business`, que exige business_management', async () => {
     const { CAMPOS_CONTA } = await import('../../lib/integracoes/meta-ads');
     expect(CAMPOS_CONTA.split(',')).not.toContain('business');
+  });
+
+  it('pede o portfólio e, sem business_management (#100), lê de novo sem ele', async () => {
+    const { listarContas } = await import('../../lib/integracoes/meta-ads');
+    const pedidos: string[] = [];
+    const f = (async (u: URL) => {
+      const campos = new URL(String(u)).searchParams.get('fields') ?? '';
+      pedidos.push(campos);
+      if (campos.includes('business')) return new Response(JSON.stringify({ error: { message: 'sem permissão', code: 100 } }), { status: 400 });
+      return new Response(JSON.stringify({ data: [{ id: 'act_1', name: 'CA 1' }] }), { status: 200 });
+    }) as unknown as typeof fetch;
+    const contas = await listarContas('t', f);
+    expect(contas).toHaveLength(1);
+    expect(pedidos[0]).toContain('business{id,name}');
+    expect(pedidos[1]).not.toContain('business');
+  });
+
+  it('com business_management traz o portfólio de cada conta', async () => {
+    const { listarContas } = await import('../../lib/integracoes/meta-ads');
+    const f = (async () => new Response(JSON.stringify({ data: [{ id: 'act_1', name: 'CA 1', business: { id: '55', name: 'Clínica Luz' } }] }), { status: 200 })) as unknown as typeof fetch;
+    const [c] = await listarContas('t', f);
+    expect(c.business).toEqual({ id: '55', name: 'Clínica Luz' });
   });
 });

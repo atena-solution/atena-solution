@@ -187,7 +187,7 @@ export default function ConexoesTrafego() {
               <li key={c.id} className="grid gap-3 py-3 sm:grid-cols-[minmax(0,1fr)_auto_260px] sm:items-center">
                 <div className="min-w-0">
                   <p className="truncate text-[14px] font-medium">{c.nome}</p>
-                  <p className="text-[12px] text-texto-3">{c.idExterno} · {c.moeda}{c.ultimaLeitura ? ` · lida em ${data(c.ultimaLeitura)}` : ''}{!c.conexaoId ? ' · sem conexão' : ''}</p>
+                  <p className="text-[12px] text-texto-3">{c.portfolioNome ? `${c.portfolioNome} · ` : ''}{c.idExterno} · {c.moeda}{c.ultimaLeitura ? ` · lida em ${data(c.ultimaLeitura)}` : ''}{!c.conexaoId ? ' · sem conexão' : ''}</p>
                 </div>
                 <Selo tom={SITUACAO[c.situacao].tom} ponto>{SITUACAO[c.situacao].texto}</Selo>
                 <Select

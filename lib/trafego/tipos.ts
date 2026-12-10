@@ -36,6 +36,7 @@ export interface ContaAnuncio {
   fuso?: string;
   /** Portfólio (Business Manager) dono da conta, quando a Meta informa. */
   portfolioId?: string;
+  portfolioNome?: string;
   /** Situação na plataforma (Meta account_status: 1 ativa, 2 desativada, 3 pendência de pagamento…). */
   situacao: 'ativa' | 'pagamento' | 'desativada' | 'em-analise' | 'desconhecida';
   /** Qual conexão (token) lê essa conta. */

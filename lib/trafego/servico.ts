@@ -64,6 +64,7 @@ export async function conectarMeta(repo: RepoTrafego, p: { code: string; uid: st
     await repo.salvarConta({
       id, plataforma: 'meta', idExterno: b.id, nome: b.name, moeda: b.currency ?? 'BRL', fuso: b.timezone_name,
       situacao: situacaoDaConta(b.account_status), conexaoId, clienteId: antes?.clienteId ?? '',
+      ...(b.business?.id ? { portfolioId: b.business.id, portfolioNome: b.business.name ?? '' } : {}),
       ...(antes?.ultimaLeitura ? { ultimaLeitura: antes.ultimaLeitura } : {}),
     });
   }

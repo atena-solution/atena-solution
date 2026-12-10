@@ -109,8 +109,17 @@ export function situacaoDaConta(status?: number): ContaAnuncio['situacao'] {
 // Confirmado ao vivo (10/12/2026): o campo `business` exige business_management (#100). Só com ads_read, fica de fora.
 export const CAMPOS_CONTA = 'id,account_id,name,account_status,currency,timezone_name';
 
+/** Com business_management, a Meta diz de qual portfólio é cada conta (agrupa por cliente da agência). */
+export const CAMPOS_CONTA_COM_PORTFOLIO = `${CAMPOS_CONTA},business{id,name}`;
+
+/** Tenta com o portfólio; se o token não tiver business_management (#100), lê sem ele. */
 export async function listarContas(token: string, f: Fetch = fetch): Promise<ContaMetaBruta[]> {
-  return todasAsPaginas<ContaMetaBruta>('me/adaccounts', { fields: CAMPOS_CONTA, limit: '100' }, token, f);
+  try {
+    return await todasAsPaginas<ContaMetaBruta>('me/adaccounts', { fields: CAMPOS_CONTA_COM_PORTFOLIO, limit: '100' }, token, f);
+  } catch (e) {
+    if (!(e instanceof ErroMeta) || e.codigo !== 100) throw e;
+    return todasAsPaginas<ContaMetaBruta>('me/adaccounts', { fields: CAMPOS_CONTA, limit: '100' }, token, f);
+  }
 }
 
 export interface PedidoInsights {
