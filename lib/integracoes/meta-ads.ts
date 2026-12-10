@@ -235,7 +235,7 @@ export async function lerEstrutura(token: string, contaId: string, f: Fetch = fe
 // ---------------------------------------------------------------- Login do Facebook para Empresas
 // Mesmo fluxo do WhatsApp (lib/integracoes/meta-cadastro.ts): FB.login({ config_id, response_type: 'code',
 // override_default_response_type: true }) no navegador → code (5 min) → servidor troca em
-// GET /oauth/access_token?client_id&client_secret&code. Com configuração de "token de usuário do sistema" o token não expira.
+// GET /oauth/access_token?client_id&client_secret&code. Com configuração de "token de usuário do sistema" o token não expira (as de token de usuário usam tokenLongo, 60 dias).
 // https://developers.facebook.com/docs/facebook-login/facebook-login-for-business — CONFIRMAR AO VIVO na 1ª conexão.
 
 export function configLoginAds() {

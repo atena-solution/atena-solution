@@ -133,7 +133,7 @@ export default function ConexoesTrafego() {
               <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-trafego/10 text-trafego"><Plug className="size-5" aria-hidden /></div>
               <div>
                 <h2 className="text-[15px] font-semibold tracking-tight">Meta (Facebook e Instagram)</h2>
-                <p className="mt-0.5 text-[13px] text-texto-2">Entre com o Facebook do portfólio da agência e marque as contas de anúncio dos clientes. O acesso não expira.</p>
+                <p className="mt-0.5 text-[13px] text-texto-2">Entre com o Facebook do portfólio da agência e marque as contas de anúncio dos clientes.{config.modo === 'token' ? ' O acesso vale 60 dias; depois é só conectar de novo.' : ' O acesso não expira.'}</p>
               </div>
             </div>
             {dono && (

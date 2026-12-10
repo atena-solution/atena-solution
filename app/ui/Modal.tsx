@@ -21,6 +21,10 @@ const larguras = { p: 'max-w-md', m: 'max-w-xl', g: 'max-w-3xl' };
 
 export function Modal({ aberto, aoFechar, titulo, descricao, children, rodape, tipo = 'modal', largura = 'm' }: Props) {
   const caixa = useRef<HTMLDivElement>(null);
+  // aoFechar costuma vir como função nova a cada render; guardar em ref evita o efeito rodar de novo
+  // a cada tecla (o que jogava o foco de volta pro primeiro campo).
+  const fechar = useRef(aoFechar);
+  useEffect(() => { fechar.current = aoFechar; }, [aoFechar]);
 
   useEffect(() => {
     if (!aberto) return;
@@ -28,7 +32,7 @@ export function Modal({ aberto, aoFechar, titulo, descricao, children, rodape, t
     const foco = caixa.current?.querySelector<HTMLElement>('input, select, textarea, button:not([data-fechar])');
     (foco ?? caixa.current)?.focus();
     const tecla = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') aoFechar();
+      if (e.key === 'Escape') fechar.current();
       if (e.key === 'Tab' && caixa.current) {
         const itens = caixa.current.querySelectorAll<HTMLElement>(
           'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])',
@@ -52,7 +56,7 @@ export function Modal({ aberto, aoFechar, titulo, descricao, children, rodape, t
       document.body.style.overflow = '';
       anterior?.focus();
     };
-  }, [aberto, aoFechar]);
+  }, [aberto]);
 
   const folha = tipo === 'folha';
   if (!aberto || typeof document === 'undefined') return null;
