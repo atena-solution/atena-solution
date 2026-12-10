@@ -256,8 +256,8 @@ export async function trocarCodigo(code: string, f: Fetch = fetch): Promise<stri
   // Token de USUÁRIO vindo do FB.login (SDK JS) exige redirect_uri na troca: a Meta aceita vazio ou a URL da página.
   let r = await f(url);
   let j = (await r.json().catch(() => ({}))) as { access_token?: string; error?: { message?: string } };
-  for (const ru of ['', 'https://atenasolution.com.br/trafego/conexoes', 'https://atenasolution.com.br/']) {
-    if (j.access_token || !/redirect_uri/i.test(j.error?.message ?? '')) break;
+  for (const ru of ['', 'https://atenasolution.com.br/trafego/conexoes', 'https://atenasolution.com.br/', 'https://www.atenasolution.com.br/']) {
+    if (j.access_token || !/redirect_uri|domain|load URL/i.test(j.error?.message ?? '')) break;
     url.searchParams.set('redirect_uri', ru);
     r = await f(url);
     j = (await r.json().catch(() => ({}))) as typeof j;
