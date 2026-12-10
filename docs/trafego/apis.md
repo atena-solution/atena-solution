@@ -49,3 +49,16 @@ Doc oficial conferida em **09/12/2026**. Tudo que ainda não foi chamado ao vivo
 - `GET /{act}/insights` com `fields=spend,impressions,reach,clicks,inline_link_clicks,actions,action_values`, `level=account|campaign`, `date_preset=last_7d`, `time_increment=1`: números chegam como **string**; `actions`/`action_values` em lista `{action_type, value}`. Soma por dia = total da conta.
 - `action_type` vistos numa conta de leads: `lead`, `offsite_conversion.fb_pixel_lead`, `onsite_web_lead`, `initiate_checkout`/`omni_initiated_checkout` (com valor em `action_values`), `onsite_conversion.messaging_conversation_started_7d`, `link_click`, `landing_page_view`, `video_view`, `post_engagement`. Mesmo evento vem repetido com nomes diferentes (`lead` = `fb_pixel_lead` = `onsite_web_lead`), por isso `TIPOS_ACAO` pega só o primeiro que existir.
 - Uso de limite nos cabeçalhos: ~0,01% por chamada.
+
+## Confirmado ao vivo — estrutura (10/12/2026, só leitura)
+- `GET /{act}/ads?fields=id,effective_status,adset_id,campaign_id`: `effective_status` ∈ ACTIVE, PAUSED, ADSET_PAUSED, CAMPAIGN_PAUSED (outros = "outro").
+- `GET /{act}/adsets?fields=id,effective_status,daily_budget,lifetime_budget`: orçamento em **centavos, como texto** ("1000" = R$ 10); "0" = orçamento na campanha (CBO).
+- `GET /{act}/insights?level=ad&date_preset=last_3d`: últimos 3 dias **sem hoje**. `time_range` até hoje inclui hoje.
+- Insights com `time_increment=1` **não trazem dia sem gasto** → `diasCompletos()` preenche com zero.
+- Leitura de uma conta na Central = 5 chamadas (dias, anúncios, conjuntos, insights de anúncio 3d, de conjunto 7d), em sequência; guardada 15 min.
+
+## Login do Facebook para Empresas (código pronto, falta a configuração na Meta)
+- Front: `FB.login({ config_id: META_ADS_CONFIG_ID, response_type: 'code', override_default_response_type: true })` → servidor `trocarCodigo()` → `quemConectou()` (`/me`) → `listarContas()`.
+- Variáveis (Vercel): `META_APP_ID` (já existe), `META_APP_SECRET` (ou usa `WHATSAPP_APP_SECRET`, mesmo app), `META_ADS_CONFIG_ID` (**nova**), `ATENA_CHAVE_CRIPTO` (já existe; cifra o token).
+- Token cifrado em `segredos/trafego_{empresaId}_{conexaoId}`; a conexão em `empresas/{id}/trafegoConexoes` não guarda token.
+- CONFIRMAR AO VIVO na 1ª conexão: formato do code e se `/me/adaccounts` com token de usuário do sistema traz as contas escolhidas.

@@ -83,3 +83,18 @@ export interface LinhaDesempenho {
   dia?: string;
   metricas: Metricas;
 }
+
+/** Um login na Meta/Google/TikTok. empresas/{id}/trafegoConexoes/{id}. O TOKEN não fica aqui: segredos/trafego_{empresaId}_{conexaoId}. */
+export interface ConexaoTrafego {
+  id: string;
+  plataforma: Plataforma;
+  /** Quem é o dono do acesso na plataforma (usuário do sistema ou pessoa). */
+  idExterno: string;
+  nome: string;
+  conectadoPor: string;
+  conectadoEm: string;
+  contas: number;
+  /** Última leitura com erro (token revogado, sem permissão…). */
+  erro?: string;
+  simulada?: boolean;
+}

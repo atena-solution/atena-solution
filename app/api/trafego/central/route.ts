@@ -1,18 +1,14 @@
-// Central da agência. Fase 0 (09/12/2026): sem conexão com a Meta ainda → devolve a DEMONSTRAÇÃO
-// (agência e clientes fictícios), marcada com demo: true. Quando houver trafegoClientes, lê do Firestore
-// (trafegoDias/trafegoEstrutura gravados pelo cron) — ver docs/trafego/modelo-de-dados.md.
+// Central da agência. Sem cliente com conta ligada → DEMONSTRAÇÃO (demo: true). Com contas → leitura real na Meta
+// (só GET), guardada 15 min por empresa; ?atualizar=1 força ler de novo.
 import { rota } from '@/lib/api/rota';
-import { montarCentral } from '@/lib/trafego/central';
-import { REGRAS_PADRAO } from '@/lib/trafego/regras';
-import { dadosDemo } from '@/lib/trafego/simulado';
+import { centralDaEmpresa } from '@/lib/trafego/servico';
+import { depsTrafego, hojeSP, semErroTrafego } from '@/lib/trafego/servidor';
 
 export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
 
-function hojeSP() {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
-}
-
-export const GET = rota(['dono', 'gestor'], async () => {
-  const hoje = hojeSP();
-  return Response.json({ demo: true, central: montarCentral(dadosDemo(hoje), REGRAS_PADRAO, hoje) });
+export const GET = rota(['dono', 'gestor'], async (req, { sessao }) => {
+  const { repo, deps } = await depsTrafego(sessao.empresaId);
+  const atualizar = new URL(req.url).searchParams.get('atualizar') === '1';
+  return Response.json(await semErroTrafego(centralDaEmpresa(repo, sessao, hojeSP(), deps, atualizar)));
 });

@@ -172,3 +172,63 @@ export async function lerInsights(token: string, pedido: PedidoInsights, objetiv
   const linhas = await todasAsPaginas<LinhaInsightsComIds>(`${pedido.contaId}/insights`, params, token, f);
   return linhas.map((l) => linhaDaMeta(l, pedido, objetivo));
 }
+
+// ---------------------------------------------------------------- estrutura (confirmado ao vivo 10/12/2026)
+// GET /{act}/ads?fields=id,effective_status,adset_id,campaign_id → effective_status ACTIVE | PAUSED | ADSET_PAUSED | CAMPAIGN_PAUSED | …
+// GET /{act}/adsets?fields=id,effective_status,daily_budget → daily_budget em CENTAVOS, como texto ("1000" = R$ 10); "0"/ausente = orçamento na campanha.
+
+export function situacaoDoStatus(s?: string): NonNullable<LinhaDesempenho['situacao']> {
+  if (s === 'ACTIVE') return 'ativo';
+  if (s === 'PAUSED' || s === 'ADSET_PAUSED' || s === 'CAMPAIGN_PAUSED') return 'pausado';
+  return 'outro';
+}
+
+export interface EstruturaConta {
+  anuncios: Map<string, { situacao: NonNullable<LinhaDesempenho['situacao']> }>;
+  conjuntos: Map<string, { situacao: NonNullable<LinhaDesempenho['situacao']>; orcamentoDiario?: number }>;
+}
+
+export async function lerEstrutura(token: string, contaId: string, f: Fetch = fetch): Promise<EstruturaConta> {
+  const ads = await todasAsPaginas<{ id: string; effective_status?: string }>(`${contaId}/ads`, { fields: 'id,effective_status', limit: '500' }, token, f);
+  const sets = await todasAsPaginas<{ id: string; effective_status?: string; daily_budget?: string }>(`${contaId}/adsets`, { fields: 'id,effective_status,daily_budget', limit: '500' }, token, f);
+  return {
+    anuncios: new Map(ads.map((a) => [a.id, { situacao: situacaoDoStatus(a.effective_status) }])),
+    conjuntos: new Map(sets.map((s) => {
+      const centavos = Number(s.daily_budget ?? 0);
+      return [s.id, { situacao: situacaoDoStatus(s.effective_status), ...(centavos > 0 ? { orcamentoDiario: centavos / 100 } : {}) }];
+    })),
+  };
+}
+
+// ---------------------------------------------------------------- Login do Facebook para Empresas
+// Mesmo fluxo do WhatsApp (lib/integracoes/meta-cadastro.ts): FB.login({ config_id, response_type: 'code',
+// override_default_response_type: true }) no navegador → code (5 min) → servidor troca em
+// GET /oauth/access_token?client_id&client_secret&code. Com configuração de "token de usuário do sistema" o token não expira.
+// https://developers.facebook.com/docs/facebook-login/facebook-login-for-business — CONFIRMAR AO VIVO na 1ª conexão.
+
+export function configLoginAds() {
+  const appId = process.env.META_APP_ID;
+  const configId = process.env.META_ADS_CONFIG_ID;
+  const segredo = process.env.META_APP_SECRET || process.env.WHATSAPP_APP_SECRET;
+  return { disponivel: !!(appId && configId && segredo), appId, configId, segredo, versao: META_ADS_VERSAO };
+}
+
+export async function trocarCodigo(code: string, f: Fetch = fetch): Promise<string> {
+  const c = configLoginAds();
+  if (!c.appId || !c.segredo) throw new Error('Conexão com a Meta ainda não configurada na Atena.');
+  if (!/^[A-Za-z0-9_\-#.]{10,2000}$/.test(code)) throw new Error('Código da Meta inválido. Clique em conectar de novo.');
+  const url = new URL(`${GRAPH}/${META_ADS_VERSAO}/oauth/access_token`);
+  url.searchParams.set('client_id', c.appId);
+  url.searchParams.set('client_secret', c.segredo);
+  url.searchParams.set('code', code);
+  const r = await f(url);
+  const j = (await r.json().catch(() => ({}))) as { access_token?: string; error?: { message?: string } };
+  if (!r.ok || !j.access_token) throw new Error(j.error?.message?.includes('expired') ? 'O código da Meta venceu (5 minutos). Clique em conectar de novo.' : j.error?.message ?? 'A Meta não liberou o acesso.');
+  return j.access_token;
+}
+
+/** Quem é o dono do token (pra mostrar na tela). GET /me?fields=id,name */
+export async function quemConectou(token: string, f: Fetch = fetch) {
+  const { dados } = await graphGet<{ id: string; name?: string }>('me', { fields: 'id,name' }, token, f);
+  return dados;
+}

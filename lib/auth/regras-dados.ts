@@ -52,6 +52,10 @@ export const REGRAS_EMPRESA: Record<string, RegraColecao> = {
   // ----- Estúdio
   criacoes: { ler: 'membros', escrever: ESCRITA_POR_COLECAO.criacoes, nota: 'galeria do Estúdio' },
   pautas: { ler: 'membros', escrever: 'ninguem', nota: 'calendário de conteúdo' },
+  // ----- Tráfego (Atena Ads): tudo pela API; o token fica cifrado em segredos/ (topo, só servidor)
+  trafegoClientes: { ler: 'ninguem', escrever: 'ninguem', nota: 'clientes da agência (metas, verba)' },
+  trafegoConexoes: { ler: 'ninguem', escrever: 'ninguem', nota: 'logins na Meta/Google/TikTok (sem token)' },
+  trafegoContas: { ler: 'ninguem', escrever: 'ninguem', nota: 'contas de anúncio e a qual cliente pertencem' },
   creditos: { ler: 'membros', escrever: 'ninguem', nota: 'extrato de créditos (só o servidor mexe)' },
   // ----- Cobrança
   cobranca: { ler: GESTAO, escrever: 'ninguem', nota: 'assinatura' },

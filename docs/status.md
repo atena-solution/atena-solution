@@ -285,3 +285,10 @@ Tudo está marcado `// CONFIRMAR AO VIVO` no código. Em ordem sugerida:
 - OK do Lincoln só pra leitura. 3 chamadas GET espaçadas (contas + insights por dia + por campanha). Nenhuma escrita.
 - Código (`lerInsights`, `listarContas`, `metricasDaMeta`) bateu com o formato real; único ajuste: tirar o campo `business` (exige business_management). Detalhes em `docs/trafego/apis.md`.
 - Falta: tela de conexão (Login do Facebook para Empresas) e análise do app pras permissões de anúncio (depois da do WhatsApp). Push segurado até a análise do WhatsApp sair.
+
+### 10/12/2026 — Atena Ads: conexão, clientes e Central com dados reais
+- Telas novas: **Tráfego → Clientes** (cadastro com objetivo, meta por resultado, verba, WhatsApp do relatório) e **Tráfego → Conexões** (botão "Conectar com a Meta", contas de anúncio, ligar conta ↔ cliente, desconectar).
+- **Central** sai da demonstração assim que existe cliente com conta ligada: lê a Meta (só GET), mostra "Lido às…", botão atualizar e aviso de conta que não deu pra ler. Gestor vê só os clientes dele (inclusive nos totais).
+- Testada com a conta real da LB pelo script local (token do Explorer no Chaves do Mac): gasto, leads, série de 30 dias e 1 sugestão de pausa saíram certos.
+- Código: `lib/trafego/{leitura,repo,servico,servidor}.ts`, `lib/integracoes/meta-ads.ts` (estrutura + login), rotas `app/api/trafego/{central,conexoes,clientes,contas}`. Regras do Firestore: 3 coleções novas, só servidor (`npm run regras`).
+- Falta: (1) criar na Meta a configuração do Login para Empresas com ads_read e pôr `META_ADS_CONFIG_ID` na Vercel; (2) push (segurado até a análise do WhatsApp); (3) análise do app pras permissões de anúncio (depois da do WhatsApp) — sem ela só quem tem papel no app conecta; (4) publicar `firestore.rules`.

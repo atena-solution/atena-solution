@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
-import { AlertTriangle, ArrowDownRight, ArrowUpRight, Check, CircleDollarSign, Eye, PauseCircle, Plug, Sparkles, Target, TrendingUp, Wallet } from 'lucide-react';
+import { AlertTriangle, ArrowDownRight, ArrowUpRight, Check, CircleDollarSign, Eye, PauseCircle, Plug, RefreshCw, Sparkles, Target, TrendingUp, Wallet } from 'lucide-react';
 import Link from 'next/link';
 import { Botao, Cartao, cx, Esqueleto, Selo, useToast } from '@/app/ui';
 import { useDados } from '@/lib/sessao';
@@ -14,12 +14,15 @@ const NOME_RESULTADO: Record<CartaoCliente['objetivo'], string> = { mensagens: '
 const PLATAFORMA: Record<string, string> = { meta: 'Meta', google: 'Google', tiktok: 'TikTok' };
 
 export default function CentralTrafego() {
-  const { dados, erro } = useDados<{ demo: boolean; central: Central }>('/api/trafego/central');
+  const [atualizar, setAtualizar] = useState(0);
+  const { dados, erro } = useDados<{ demo: boolean; central: Central; lidoEm?: string; falhas: { conta: string; motivo: string }[] }>(
+    atualizar ? `/api/trafego/central?atualizar=1&v=${atualizar}` : '/api/trafego/central',
+  );
   const [filtro, setFiltro] = useState<'todos' | 'atencao'>('todos');
 
   if (erro) return <Cartao className="p-6 text-sm text-erro">{erro}</Cartao>;
   if (!dados) return <EsqueletoCentral />;
-  const { central, demo } = dados;
+  const { central, demo, lidoEm, falhas } = dados;
   const clientes = filtro === 'atencao' ? central.clientes.filter((c) => c.saude.farol === 'vermelho' || c.saude.farol === 'amarelo') : central.clientes;
 
   return (
@@ -35,13 +38,29 @@ export default function CentralTrafego() {
         </div>
       )}
 
+      {!demo && falhas.length > 0 && (
+        <div className="rounded-cartao border border-erro/25 bg-erro/[0.06] px-4 py-3 text-[13px] text-texto-2">
+          <strong className="font-semibold text-texto">Não deu pra ler {falhas.length === 1 ? '1 conta' : `${falhas.length} contas`}.</strong>{' '}
+          {falhas.map((f) => `${f.conta}: ${f.motivo}`).join(' · ')}{' '}
+          <Link href="/trafego/conexoes" className="font-medium text-trafego underline-offset-2 hover:underline">Ver conexões</Link>
+        </div>
+      )}
+
       <header className="flex flex-col gap-1">
-        <p className="text-[13px] font-medium text-trafego">Central da agência</p>
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-[13px] font-medium text-trafego">Central da agência</p>
+          {!demo && (
+            <button type="button" onClick={() => setAtualizar(Date.now())} className="inline-flex items-center gap-1.5 text-[12px] text-texto-3 hover:text-texto">
+              <RefreshCw className="size-3.5" aria-hidden />
+              {lidoEm ? `Lido às ${new Date(lidoEm).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} · atualizar` : 'Atualizar'}
+            </button>
+          )}
+        </div>
         <h1 className="text-[28px] font-semibold leading-tight tracking-tight">
-          {central.kpis.clientes} clientes, <span className="titulo-serif italic font-normal">{reais(central.kpis.gastoMes)}</span> investidos no mês
+          {central.kpis.clientes} {central.kpis.clientes === 1 ? 'cliente' : 'clientes'}, <span className="titulo-serif italic font-normal">{reais(central.kpis.gastoMes)}</span> investidos no mês
         </h1>
         <p className="text-sm text-texto-2">
-          {central.kpis.alertas > 0 ? `${central.kpis.alertas} pontos pedem a sua atenção agora.` : 'Tudo no ritmo. Nenhum alerta importante.'}
+          {central.kpis.alertas > 0 ? central.kpis.alertas === 1 ? "1 ponto pede a sua atenção agora." : `${central.kpis.alertas} pontos pedem a sua atenção agora.` : 'Tudo no ritmo. Nenhum alerta importante.'}
           {central.kpis.economiaDiaSugerida > 0 && <> Dá pra economizar cerca de <strong className="font-semibold text-texto">{reais(central.kpis.economiaDiaSugerida)} por dia</strong>.</>}
         </p>
       </header>

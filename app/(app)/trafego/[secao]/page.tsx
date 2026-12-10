@@ -1,15 +1,9 @@
 // Seções da aba Tráfego que ainda estão em desenho (fase 0). Cada uma mostra o que vai ter — ver docs/trafego/telas.md.
 import { notFound } from 'next/navigation';
-import { BellRing, FileText, PiggyBank, Plug, Users } from 'lucide-react';
+import { BellRing, FileText, PiggyBank } from 'lucide-react';
 import { Cartao } from '@/app/ui';
 
 const SECOES = {
-  clientes: {
-    icone: Users,
-    titulo: 'Clientes da agência',
-    texto: 'Cadastre cada cliente, ligue as contas de anúncio dele e defina as metas que a Atena vai vigiar.',
-    itens: ['Objetivo do cliente: conversas no WhatsApp, leads ou vendas', 'Meta de custo por resultado ou de ROAS', 'Verba do mês (a Atena acompanha o ritmo)', 'Quem da equipe cuida dele', 'WhatsApp que recebe o relatório'],
-  },
   economia: {
     icone: PiggyBank,
     titulo: 'Regras de economia',
@@ -27,12 +21,6 @@ const SECOES = {
     titulo: 'Relatórios para o cliente',
     texto: 'Resumo semanal ou mensal escrito pela IA, com a cara da sua agência, mandado no WhatsApp do cliente.',
     itens: ['Texto curto em português simples', 'Imagem com os números principais', 'Comparação com o período anterior', 'Envio automático pelo WhatsApp da agência'],
-  },
-  conexoes: {
-    icone: Plug,
-    titulo: 'Conexões',
-    texto: 'Conecte o Meta da agência uma vez e escolha as contas de anúncio de cada cliente.',
-    itens: ['Meta: botão "Conectar com a Meta" (Login para Empresas, acesso que não expira)', 'As contas que os clientes compartilharam com o portfólio da agência aparecem sozinhas', 'Associe cada conta a um cliente', 'Google Ads e TikTok Ads: em breve'],
   },
 } as const;
 

@@ -146,6 +146,18 @@ service cloud.firestore {
         allow read: if ativo(empresaId);
         allow write: if false;
       }
+      // clientes da agência (metas, verba)
+      match /trafegoClientes/{id} {
+        allow read, write: if false;
+      }
+      // logins na Meta/Google/TikTok (sem token)
+      match /trafegoConexoes/{id} {
+        allow read, write: if false;
+      }
+      // contas de anúncio e a qual cliente pertencem
+      match /trafegoContas/{id} {
+        allow read, write: if false;
+      }
       // extrato de créditos (só o servidor mexe)
       match /creditos/{id} {
         allow read: if ativo(empresaId);
