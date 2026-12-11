@@ -42,10 +42,13 @@ export const MODELOS_PADRAO: ModeloPadrao[] = [
   },
   {
     chave: 'avaliacao',
-    nome: 'atena_pedido_avaliacao',
+    // 11/12/2026: o antigo atena_pedido_avaliacao ("Obrigado pela visita… ajuda muito a gente") virou MARKETING na Meta.
+    // Regra da Meta pra pesquisa de opinião ser UTILITY: ligada a um atendimento específico e sem tom promocional.
+    // Nome novo porque nome de modelo aprovado apagado fica bloqueado 30 dias.
+    nome: 'atena_avaliacao_atendimento',
     categoria: 'UTILITY',
-    texto: 'Olá, {{1}}! Obrigado pela visita. Se puder, deixe sua avaliação neste link: {{2}}\n\nSua opinião ajuda muito a gente.',
-    exemplo: ['Mariana', 'https://g.page/r/exemplo/review'],
+    texto: 'Olá, {{1}}. Seu atendimento de {{2}} foi concluído. Para registrar como foi esse atendimento, responda a avaliação neste link: {{3}}\n\nEste link é referente apenas a esse atendimento.',
+    exemplo: ['Mariana', 'corte de cabelo', 'https://g.page/r/exemplo/review'],
   },
   {
     chave: 'retomada',
@@ -134,7 +137,8 @@ export function modelosParaEnvio(manuais: ModelosAprovados, meta: ConexaoWhatsAp
   const out: ModelosAprovados = { ...manuais }
   for (const m of MODELOS_PADRAO) {
     const s = meta?.[m.chave]
-    if (!s) continue
+    // situação guardada de um modelo antigo (nome trocado) não vale: os parâmetros podem ser outros
+    if (!s || s.nome !== m.nome) continue
     if (s.status === 'APPROVED') {
       if (!out[m.chave]) out[m.chave] = s.nome
     } else if (out[m.chave] === s.nome) {

@@ -62,6 +62,11 @@ describe('lembretes', () => {
     const { acoes } = decidirAutomacoes(entrada({ agora: new Date('2026-11-03T19:00:00Z'), agendamentos: [veio], ultimaMsgClientePorContato: recente }))
     expect(acoes[0].tipo).toBe('pedir_avaliacao')
     expect(acoes[0].texto).toContain('https://g.page/r/topetes')
+    // janela fechada: vai pelo modelo novo (nome, serviço, link); o antigo continua com 2 parâmetros
+    const fora = (nomeModelo: string) => decidirAutomacoes(entrada({ agora: new Date('2026-11-05T15:00:00Z'), agendamentos: [veio], ultimaMsgClientePorContato: new Map(), modelos: { avaliacao: nomeModelo } })).acoes[0]
+    const novo = fora('atena_avaliacao_atendimento')
+    expect(novo?.modelo?.parametros).toEqual([expect.any(String), corte.nome, 'https://g.page/r/topetes'])
+    expect(fora('atena_pedido_avaliacao')?.modelo?.parametros).toEqual([expect.any(String), 'https://g.page/r/topetes'])
     expect(decidirAutomacoes(entrada({ agora: new Date('2026-11-03T19:00:00Z'), agendamentos: [veio], ultimaMsgClientePorContato: recente, treino: treino('e1', { linkAvaliacao: '' }) })).acoes).toHaveLength(0)
   })
   it('automação desligada não manda', () => {

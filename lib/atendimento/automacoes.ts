@@ -144,7 +144,8 @@ export function decidirAutomacoes(e: EntradaAutomacoes): { acoes: AcaoAutomacao[
         'pedir_avaliacao',
         `${ola} Obrigado pela visita na ${e.nomeEmpresa}! Se puder, deixa sua avaliação aqui, ajuda muito: ${e.treino.linkAvaliacao}`,
         e.modelos.avaliacao,
-        [nome || 'cliente', e.treino.linkAvaliacao],
+        // o modelo antigo (atena_pedido_avaliacao) tinha 2 parâmetros; o novo tem 3 (nome, serviço, link)
+        e.modelos.avaliacao === 'atena_pedido_avaliacao' ? [nome || 'cliente', e.treino.linkAvaliacao] : [nome || 'cliente', oQue, e.treino.linkAvaliacao],
       )
     }
   }

@@ -33,7 +33,7 @@ describe('modelos automáticos da Meta', () => {
     }
     // parâmetros na mesma quantidade que as automações mandam
     const qtd = Object.fromEntries(MODELOS_PADRAO.map((m) => [m.chave, m.exemplo.length]))
-    expect(qtd).toEqual({ lembrete: 3, recuperacao: 2, avaliacao: 2, retomada: 1 })
+    expect(qtd).toEqual({ lembrete: 3, recuperacao: 2, avaliacao: 3, retomada: 1 })
   })
 
   it('corpo do POST no formato da doc', () => {
@@ -46,11 +46,11 @@ describe('modelos automáticos da Meta', () => {
     const { f, chamadas } = fetchFalso((url, metodo, corpo) => {
       if (metodo === 'GET') return { json: { data: [{ name: 'atena_lembrete_horario', status: 'APPROVED', language: 'pt_BR' }] } }
       if (corpo.name === 'atena_horario_perdido') return { status: 400, json: { error: { message: 'Content in this language already exists', error_subcode: 2388024 } } }
-      if (corpo.name === 'atena_pedido_avaliacao') return { status: 400, json: { error: { message: 'Invalid parameter', error_user_msg: 'Texto recusado' } } }
+      if (corpo.name === 'atena_avaliacao_atendimento') return { status: 400, json: { error: { message: 'Invalid parameter', error_user_msg: 'Texto recusado' } } }
       return { json: { id: '1', status: 'PENDING', category: 'UTILITY' } }
     })
     const r = await criarModelos('W1', 'TK', {}, f)
-    expect(chamadas.filter((c) => c.metodo === 'POST').map((c) => c.corpo.name)).toEqual(['atena_horario_perdido', 'atena_pedido_avaliacao', 'atena_retomar_conversa'])
+    expect(chamadas.filter((c) => c.metodo === 'POST').map((c) => c.corpo.name)).toEqual(['atena_horario_perdido', 'atena_avaliacao_atendimento', 'atena_retomar_conversa'])
     expect(chamadas.every((c) => c.url.includes('/W1/message_templates'))).toBe(true)
     expect(r.lembrete?.status).toBe('APPROVED')
     expect(r.recuperacao?.status).toBe('PENDING')
@@ -76,6 +76,11 @@ describe('modelos automáticos da Meta', () => {
     const r = modelosParaEnvio({ avaliacao: 'meu_modelo', retomada: 'atena_retomar_conversa' }, meta)
     expect(r).toEqual({ lembrete: 'atena_lembrete_horario', avaliacao: 'meu_modelo', idioma: 'pt_BR' })
     expect(modelosParaEnvio({ lembrete: 'manual' }, meta).lembrete).toBe('manual')
+  })
+
+  it('situação guardada do modelo antigo de avaliação (nome trocado) não entra no envio', () => {
+    const r = modelosParaEnvio({}, { avaliacao: { nome: 'atena_pedido_avaliacao', status: 'APPROVED', em: '2026-12-09T00:00:00Z' } })
+    expect(r.avaliacao).toBeUndefined()
   })
 })
 
