@@ -172,7 +172,7 @@ export default function ClientesTrafego() {
               rotulo={`Fechados em ${NOME_MES()}`}
               inputMode="numeric"
               placeholder="0"
-              ajuda="A Meta não sabe quem fechou: atualize aqui."
+              ajuda="Só quem veio do anúncio (indicação não conta). Conta no mês em que fechou."
               value={edicao?.fechamentos?.[mesAtual()] === undefined ? '' : String(edicao.fechamentos[mesAtual()])}
               onChange={(e: { target: { value: string } }) =>
                 setEdicao((x) => ({ ...x, fechamentos: { ...(x?.fechamentos ?? {}), [mesAtual()]: e.target.value.replace(/\D/g, '') as unknown as number } }))
