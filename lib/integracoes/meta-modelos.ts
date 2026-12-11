@@ -24,6 +24,9 @@ export interface ModeloPadrao {
   exemplo: string[]
 }
 
+/** Nomes que a Atena já usou e trocou (não contam como digitados à mão). */
+const NOMES_ANTIGOS: Partial<Record<ChaveModelo, string>> = { avaliacao: 'atena_pedido_avaliacao' }
+
 /** Parâmetros na mesma ordem que lib/atendimento/automacoes.ts e processar.ts mandam. */
 export const MODELOS_PADRAO: ModeloPadrao[] = [
   {
@@ -140,7 +143,8 @@ export function modelosParaEnvio(manuais: ModelosAprovados, meta: ConexaoWhatsAp
     // situação guardada de um modelo antigo (nome trocado) não vale: os parâmetros podem ser outros
     if (!s || s.nome !== m.nome) continue
     if (s.status === 'APPROVED') {
-      if (!out[m.chave]) out[m.chave] = s.nome
+      // o nome antigo da Atena pode ter ficado gravado como "manual" (a sincronização regrava os nomes): o novo aprovado substitui
+      if (!out[m.chave] || out[m.chave] === NOMES_ANTIGOS[m.chave]) out[m.chave] = s.nome
     } else if (out[m.chave] === s.nome) {
       delete out[m.chave]
     }

@@ -81,6 +81,9 @@ describe('modelos automáticos da Meta', () => {
   it('situação guardada do modelo antigo de avaliação (nome trocado) não entra no envio', () => {
     const r = modelosParaEnvio({}, { avaliacao: { nome: 'atena_pedido_avaliacao', status: 'APPROVED', em: '2026-12-09T00:00:00Z' } })
     expect(r.avaliacao).toBeUndefined()
+    const novo = { avaliacao: { nome: 'atena_avaliacao_atendimento', status: 'APPROVED', em: '2026-12-12T00:00:00Z' } }
+    expect(modelosParaEnvio({ avaliacao: 'atena_pedido_avaliacao' }, novo).avaliacao).toBe('atena_avaliacao_atendimento')
+    expect(modelosParaEnvio({ avaliacao: 'atena_pedido_avaliacao' }, {}).avaliacao).toBe('atena_pedido_avaliacao')
   })
 })
 
