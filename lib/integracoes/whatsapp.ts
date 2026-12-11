@@ -150,6 +150,60 @@ export function lerWebhook(corpo: any): EventoWhatsApp[] {
   return eventos
 }
 
+// ---------- Webhook: eventos da conta (account_update) ----------
+// Doc conferida em 11/12/2026 (developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/account_update):
+// changes[{ field: 'account_update', value: { event: 'PARTNER_REMOVED', waba_info: { waba_id, owner_business_id },
+//   disconnection_info?: { reason, initiated_by } } }]. disconnection_info só vem na coexistência (app do celular + API).
+// PARTNER_APP_UNINSTALLED traz waba_info.partner_app_id. ACCOUNT_DELETED não traz waba_info (entry.id é a WABA).
+// Usar waba_info.waba_id: no PARTNER_REMOVED o entry.id pode ser o portfólio, não a WABA.
+
+export interface EventoConta {
+  tipo: 'conta'
+  evento: 'PARTNER_REMOVED' | 'PARTNER_APP_UNINSTALLED' | 'ACCOUNT_DELETED'
+  wabaId: string
+  motivo?: string
+  iniciadoPor?: string
+}
+
+const EVENTOS_DESCONEXAO = new Set(['PARTNER_REMOVED', 'PARTNER_APP_UNINSTALLED', 'ACCOUNT_DELETED'])
+
+export function lerEventosConta(corpo: any): EventoConta[] {
+  const out: EventoConta[] = []
+  if (!corpo || corpo.object !== 'whatsapp_business_account' || !Array.isArray(corpo.entry)) return out
+  for (const entry of corpo.entry) {
+    for (const change of entry?.changes ?? []) {
+      if (change?.field !== 'account_update') continue
+      const v = change.value ?? {}
+      if (!EVENTOS_DESCONEXAO.has(v.event)) continue
+      const wabaId = String(v.waba_info?.waba_id ?? (v.event === 'ACCOUNT_DELETED' ? entry?.id ?? '' : ''))
+      if (!wabaId) continue
+      out.push({
+        tipo: 'conta',
+        evento: v.event,
+        wabaId,
+        ...(v.disconnection_info?.reason ? { motivo: String(v.disconnection_info.reason) } : {}),
+        ...(v.disconnection_info?.initiated_by ? { iniciadoPor: String(v.disconnection_info.initiated_by) } : {}),
+      })
+    }
+  }
+  return out
+}
+
+/** Explica pro dono, em português, por que o WhatsApp caiu. */
+export function explicarDesconexao(ev: Pick<EventoConta, 'evento' | 'motivo'>): string {
+  const motivos: Record<string, string> = {
+    ACCOUNT_DISCONNECTED: 'a conta foi desconectada',
+    BUSINESS_DOWNGRADE: 'o número foi registrado no WhatsApp comum',
+    CHANGE_NUMBER: 'o número foi trocado no app',
+    COMPANION_INACTIVITY: 'ficou uns 30 dias sem uso',
+    PRIMARY_INACTIVITY: 'o app do celular ficou uns 14 dias sem abrir',
+    USER_RE_REGISTERED: 'o número foi registrado de novo no celular',
+  }
+  if (ev.motivo && motivos[ev.motivo]) return `A Meta desconectou o WhatsApp da Atena: ${motivos[ev.motivo]}.`
+  if (ev.evento === 'ACCOUNT_DELETED') return 'A conta do WhatsApp Business foi apagada na Meta.'
+  return 'O acesso da Atena ao WhatsApp foi removido na Meta (pelo app do celular ou pelo Gerenciador).'
+}
+
 /** Monta um corpo de webhook igual ao da Meta (usado no modo simulado e nos testes). */
 export function webhookDeTexto(p: { phoneNumberId: string; de: string; nome?: string; texto: string; wamid?: string; em?: Date }) {
   const ts = Math.floor((p.em ?? new Date()).getTime() / 1000)

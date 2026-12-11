@@ -5,6 +5,7 @@ import { Avatar, cx } from '@/app/ui'
 import { seloSemResposta } from '@/lib/atendimento/caixa'
 import { formatarTelefone, tempoRelativo } from '@/lib/ui/formato'
 import type { Conversa } from '@/lib/atendimento/tipos'
+import { semFormatacao } from '@/lib/atendimento/formatoWhatsapp'
 
 const COR_SELO = { ok: 'text-texto-3', atencao: 'text-atencao bg-atencao/10', urgente: 'text-erro bg-erro/10' } as const
 
@@ -34,7 +35,7 @@ export function ItemConversa({ conversa: c, agora, ativa, aoAbrir }: { conversa:
             <>
               {c.ultimaMensagem.de === 'ia' && <Bot className="size-3.5 shrink-0 text-atendimento" aria-label="IA" />}
               {c.ultimaMensagem.de === 'equipe' && <UserRound className="size-3.5 shrink-0 text-texto-3" aria-label="Equipe" />}
-              <span className="truncate">{c.ultimaMensagem.texto || '…'}</span>
+              <span className="truncate">{semFormatacao(c.ultimaMensagem.texto ?? '') || '…'}</span>
             </>
           )}
         </p>

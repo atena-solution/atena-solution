@@ -317,3 +317,8 @@ Tudo está marcado `// CONFIRMAR AO VIVO` no código. Em ordem sugerida:
 - **Resolvido subindo pelo celular** (AirDrop dos 4 vídeos → Chrome do iPhone em "versão para desktop" → Análise do app → Solicitações). Lição: se o upload travar no Mac, ir direto pelo celular.
 - **11/12/2026: App Review ENVIADO para análise** (5 permissões, submissão 1213305827928723). Meta costuma responder em até ~5 dias úteis.
 - Depois da aprovação: voltar `META_ADS_CONFIG_ID` na Vercel pra 4832790080285238 (token de usuário do sistema, não expira) e redeploy; desligar o 99127-7027 da Caixa de Entrada do Business Suite e conectar na Atena.
+
+### 11/12/2026 — enquanto a Meta analisa
+- **Negrito do WhatsApp na tela:** `*13:00*`, `_itálico_`, `~riscado~` e ```mono``` agora aparecem formatados na conversa e sem os marcadores na lista (`lib/atendimento/formatoWhatsapp.ts`).
+- **Desconexão avisada pela Meta:** webhook `account_update` com `PARTNER_REMOVED`, `PARTNER_APP_UNINSTALLED` ou `ACCOUNT_DELETED` marca a conexão (`desconectadaEm` + motivo em português, ex.: app do celular 14 dias sem abrir) e manda push pro dono/gestor. A tela de conexão mostra o selo "Desconectado". Some sozinho ao conectar de novo. Formato conferido na doc (`waba_info.waba_id`; o `entry.id` pode ser o portfólio). **Precisa do campo `account_update` assinado no webhook do app** (já estava na lista de campos do Cadastro Incorporado).
+- **Next 16.4.3 → 16.5.1** + `npm audit fix` (firebase 13.5, websocket-driver, grpc). Sobram 8 moderadas do `uuid` dentro do firebase-admin (só com `--force`, quebra). 501 testes, tsc, lint e build limpos.

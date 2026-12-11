@@ -8,6 +8,7 @@ import { useDados, useSessao } from '@/lib/sessao'
 import { formatarTelefone } from '@/lib/ui/formato'
 import { preencherMensagemRapida } from '@/lib/atendimento/treino'
 import { duracaoCurta } from '@/lib/atendimento/tempo'
+import { pedacosWhatsapp } from '@/lib/atendimento/formatoWhatsapp'
 import type { Mensagem, MensagemRapida, Treino } from '@/lib/atendimento/tipos'
 import { useConversa, type DetalheConversa } from './_lib/tempoReal'
 import { FichaContato } from './FichaContato'
@@ -181,7 +182,7 @@ function Baloes({ mensagens, fuso }: { mensagens: Mensagem[]; fuso: string }) {
                 <MidiaRecebida id={m.midiaId} tipo="imagem" />
               )}
               {m.midiaId && deCliente && m.tipo === 'audio' && <MidiaRecebida id={m.midiaId} tipo="audio" />}
-              {m.texto || (m.tipo === 'audio' ? <span className="italic opacity-70">sem transcrição</span> : null)}
+              {m.texto ? <TextoWhatsapp texto={m.texto} /> : (m.tipo === 'audio' ? <span className="italic opacity-70">sem transcrição</span> : null)}
               <span className={cx('ml-2 inline-flex translate-y-0.5 items-center gap-0.5 text-[10px]', m.de === 'equipe' ? 'text-white/70' : 'text-texto-3')}>
                 {hora(m.em, fuso)}
                 {!deCliente && <StatusEnvio status={m.status} />}
@@ -422,3 +423,16 @@ function Compositor({ detalhe, aoEnviar }: { detalhe: DetalheConversa; aoEnviar:
   )
 }
 
+
+const CLASSE_ESTILO = { negrito: 'font-semibold', italico: 'italic', riscado: 'line-through', mono: 'font-mono text-[0.92em]' } as const
+
+/** Mostra *negrito*, _itálico_, ~riscado~ e ```mono``` do WhatsApp sem os marcadores. */
+function TextoWhatsapp({ texto }: { texto: string }) {
+  return (
+    <>
+      {pedacosWhatsapp(texto).map((p, i) =>
+        p.estilos.length ? <span key={i} className={cx(...p.estilos.map((e) => CLASSE_ESTILO[e]))}>{p.texto}</span> : <span key={i}>{p.texto}</span>,
+      )}
+    </>
+  )
+}

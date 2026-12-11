@@ -25,6 +25,8 @@ interface Estado {
     conectadoEm: string
     modelos: ModelosAprovados
     modelosMeta?: Partial<Record<ChaveModelo, SituacaoModelo>>
+    desconectadaEm?: string
+    motivoDesconexao?: string
   }
 }
 
@@ -160,9 +162,13 @@ export function TelaConexao() {
               <div>
                 <p className="flex items-center gap-2 font-semibold text-texto">
                   {c.nomeVerificado || 'Número conectado'}
-                  <Selo tom="sucesso" aoVivo>
-                    Conectado
-                  </Selo>
+                  {c.desconectadaEm ? (
+                    <Selo tom="erro">Desconectado</Selo>
+                  ) : (
+                    <Selo tom="sucesso" aoVivo>
+                      Conectado
+                    </Selo>
+                  )}
                 </p>
                 <p className="numero text-sm text-texto-2">{c.numeroExibicao || c.phoneNumberId}</p>
                 <p className="text-xs text-texto-3">
@@ -170,6 +176,11 @@ export function TelaConexao() {
                   {c.temAppSecret ? ' · app próprio' : ''}
                   {c.coexistencia ? ' · junto com o app do celular' : ''}
                 </p>
+                {c.desconectadaEm && (
+                  <p className="mt-1 text-sm text-erro">
+                    {c.motivoDesconexao || 'A Meta avisou que a Atena perdeu o acesso.'} Desde {tempoRelativo(c.desconectadaEm)}. Conecte de novo pra IA voltar a responder.
+                  </p>
+                )}
               </div>
             </div>
             {podeEditar && (

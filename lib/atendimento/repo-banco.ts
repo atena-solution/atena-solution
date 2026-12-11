@@ -114,6 +114,10 @@ export class RepoBanco implements RepoAtendimento {
     await this.b.gravar(this.e(c.empresaId, 'atendimento', 'conexao'), pub)
     await this.b.gravar(indice, { empresaId: c.empresaId })
   }
+  async marcarConexao(id: string, patch: Pick<ConexaoWhatsApp, 'desconectadaEm' | 'motivoDesconexao'>) {
+    if (!(await this.b.obter(this.e(id, 'atendimento', 'conexao')))) return
+    await this.b.mesclar(this.e(id, 'atendimento', 'conexao'), patch)
+  }
   async removerConexao(id: string) {
     const c = await this.conexao(id)
     if (c) await this.b.apagar(juntar('whatsappNumeros', seguro(c.phoneNumberId)))

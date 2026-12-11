@@ -132,6 +132,9 @@ export interface ConexaoWhatsApp {
   pinCifrado?: string
   /** Modelos que a Atena criou sozinha na WABA da empresa e a situação de cada um na Meta. */
   modelosMeta?: Partial<Record<ChaveModelo, SituacaoModelo>>
+  /** A Meta avisou (account_update) que a Atena perdeu o acesso. Some sozinho ao conectar de novo. */
+  desconectadaEm?: string
+  motivoDesconexao?: string
 }
 
 export type ChaveModelo = 'lembrete' | 'recuperacao' | 'avaliacao' | 'retomada'

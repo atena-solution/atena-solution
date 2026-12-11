@@ -27,6 +27,8 @@ export interface RepoAtendimento {
   conexao(empresaId: string): Promise<ConexaoWhatsApp | null>
   salvarConexao(c: ConexaoWhatsApp): Promise<void>
   removerConexao(empresaId: string): Promise<void>
+  /** Mescla campos públicos na conexão (ex.: desconectadaEm), sem mexer nos segredos. */
+  marcarConexao(empresaId: string, patch: Pick<ConexaoWhatsApp, 'desconectadaEm' | 'motivoDesconexao'>): Promise<void>
   treino(empresaId: string): Promise<Treino>
   salvarTreino(t: Treino): Promise<void>
   servicos(empresaId: string): Promise<Servico[]>

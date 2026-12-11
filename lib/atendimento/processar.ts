@@ -3,7 +3,7 @@
 
 import { medirIA, type ClienteIA } from '@/lib/integracoes/claude'
 import type { ConteudoEnvio, Credenciais, EventoEco, EventoMensagem, ResultadoEnvio } from '@/lib/integracoes/whatsapp'
-import { lerWebhook } from '@/lib/integracoes/whatsapp'
+import { explicarDesconexao, lerEventosConta, lerWebhook } from '@/lib/integracoes/whatsapp'
 import type { RepoAtendimento } from './repositorio'
 import { ETAPA, type Agendamento, type Autor, type Contato, type Conversa, type Mensagem, type TipoMensagem } from './tipos'
 import { decidirRajada, ESPERA_RAJADA_MS } from './rajada'
@@ -102,7 +102,21 @@ export async function receberWebhook(corpo: unknown, deps: Deps): Promise<Result
     const item = await receberMensagem(empresaId, ev, deps)
     if (item) saida.itens.push(item)
   }
+  for (const ev of lerEventosConta(corpo)) await marcarDesconexao(ev, deps)
   return saida
+}
+
+/** A Meta avisou que a Atena perdeu o acesso ao WhatsApp da empresa: marca a conexão e avisa dono/gestor. */
+async function marcarDesconexao(ev: ReturnType<typeof lerEventosConta>[number], deps: Deps) {
+  const motivo = explicarDesconexao(ev)
+  for (const empresaId of await deps.repo.empresasConectadas()) {
+    const c = await deps.repo.conexao(empresaId)
+    if (!c || c.wabaId !== ev.wabaId || c.desconectadaEm) continue
+    await deps.repo.marcarConexao(empresaId, { desconectadaEm: deps.agora().toISOString(), motivoDesconexao: motivo })
+    const uids = (await deps.repo.membros(empresaId)).filter((m) => m.ativo && (m.papel === 'dono' || m.papel === 'gestor')).map((m) => m.uid)
+    if (uids.length)
+      await deps.enviarPush?.({ empresaId, uids, titulo: 'WhatsApp desconectado da Atena', corpo: `${motivo} Conecte de novo pra IA voltar a responder.`, url: '/atendimento/conexao' }).catch(() => undefined)
+  }
 }
 
 /**
