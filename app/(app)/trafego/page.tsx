@@ -168,7 +168,7 @@ function Kpis({ central }: { central: Central }) {
   );
 }
 
-const ICONE_ACAO = { sugestao: PauseCircle, anomalia: AlertTriangle, conta: AlertTriangle };
+const ICONE_ACAO = { sugestao: PauseCircle, anomalia: AlertTriangle, conta: AlertTriangle, fechamento: Target };
 
 function PrecisaDeVoce({ acoes }: { acoes: ItemAcao[] }) {
   const { avisar } = useToast();
@@ -266,6 +266,21 @@ function CartaoDoCliente({ c, hoje }: { c: CartaoCliente; hoje: string }) {
           <p className="text-[11.5px] text-texto-3">{textoMeta}</p>
         </div>
       </div>
+
+      {c.fechamento && (
+        <div className="mt-3 flex items-baseline justify-between gap-2 rounded-lg bg-superficie-2 px-3 py-2">
+          <div>
+            <p className="text-[12px] text-texto-3">CPA por cliente fechado</p>
+            <p className={cx('font-mono text-[15px] font-medium', c.fechamento.meta && c.fechamento.custo !== null && c.fechamento.custo > c.fechamento.meta && 'text-erro')}>
+              {c.fechamento.custo !== null ? reais(c.fechamento.custo, 2) : '—'}
+            </p>
+          </div>
+          <p className="text-right text-[11.5px] text-texto-3">
+            {c.fechamento.fechados === null ? 'fechados no mês: não informado' : `${inteiro(c.fechamento.fechados)} fechado${c.fechamento.fechados === 1 ? '' : 's'} no mês`}
+            {c.fechamento.meta ? <><br />meta {reais(c.fechamento.meta, 2)}</> : null}
+          </p>
+        </div>
+      )}
 
       <div className="mt-3 h-10">
         <Linha valores={serie} cor={cor} />

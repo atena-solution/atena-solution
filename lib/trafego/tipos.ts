@@ -16,6 +16,10 @@ export interface ClienteTrafego {
   metaRoas?: number;
   /** Verba mensal combinada com o cliente (R$). */
   verbaMensal?: number;
+  /** CPA de fechamento: quanto pode custar cada cliente FECHADO (R$). A Meta não sabe quem fechou: a agência informa. */
+  metaCustoFechamento?: number;
+  /** Clientes fechados por mês ("AAAA-MM" → quantidade), informados à mão. */
+  fechamentos?: Record<string, number>;
   /** uids da equipe que cuidam desse cliente (gestor só vê os dele). */
   responsaveis: string[];
   /** WhatsApp para o relatório automático. */

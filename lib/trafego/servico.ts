@@ -128,7 +128,25 @@ export function validarCliente(e: Partial<ClienteTrafego>, atual: ClienteTrafego
   const verba = positivo(e.verbaMensal);
   if (verba) c.verbaMensal = verba;
   if (whats.length >= 10 && whats.length <= 13) c.whatsappRelatorio = whats;
+  const metaFech = positivo(e.metaCustoFechamento);
+  if (metaFech) c.metaCustoFechamento = metaFech;
+  const fech = lerFechamentos(e.fechamentos, atual?.fechamentos);
+  if (Object.keys(fech).length) c.fechamentos = fech;
   return c;
+}
+
+/** Junta os fechamentos guardados com os que chegaram (mês "AAAA-MM", inteiro de 0 a 100 mil; vazio apaga o mês). */
+export function lerFechamentos(novos: unknown, atuais: Record<string, number> = {}): Record<string, number> {
+  const out: Record<string, number> = { ...atuais };
+  if (novos && typeof novos === 'object') {
+    for (const [mes, v] of Object.entries(novos as Record<string, unknown>)) {
+      if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(mes)) continue;
+      if (v === '' || v === null || v === undefined) { delete out[mes]; continue; }
+      const n = Math.floor(lerNumero(v));
+      if (Number.isFinite(n) && n >= 0 && n <= 100_000) out[mes] = n;
+    }
+  }
+  return out;
 }
 
 export async function salvarCliente(repo: RepoTrafego, e: Partial<ClienteTrafego>, d: Pick<DepsTrafego, 'agora'>, novoId: () => string) {
