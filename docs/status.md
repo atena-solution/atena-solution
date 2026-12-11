@@ -311,3 +311,7 @@ Tudo está marcado `// CONFIRMAR AO VIVO` no código. Em ordem sugerida:
 - 10/12 14:15: conexão OK (3 contas, portfólio aparece). Cliente demo "Clínica Demo" criado e ligado à conta Atena Solution (act_2175789343822684). Vídeos gravados: `scripts/.tmp/videos/video3-ads_read.mp4` (60 s: Conexões → ligar conta → Central) e `video4-business_management.mp4` (51 s: contas com nome do portfólio + janela da Meta "Escolha as Empresas", sem clicar Continuar). Cópias na Mesa. A conta Atena não tem gasto → a Central mostra R$ 0.
 - Bugs vistos: no formulário de cliente (Tráfego → Clientes) digitar num campo devolve o foco pro "Nome do cliente"; texto "O acesso não expira" fica errado enquanto usar a config de token de usuário (60 dias).
 - 10/12 15:00: upload dos vídeos na Análise falhou: pela extensão chega a 100% mas não salva; sem extensão trava em 0%; no anônimo dá popup "HTTP" vazio (erro do uploader da Meta). Lincoln vai tentar mais tarde (F5 → só o vídeo 4 → Safari → internet do celular). ads_read/business_management ainda 0 de 1 chamada de teste (até 24 h). Textos dos 4 já salvos.
+
+### 11/12/2026 — screencasts do App Review
+- Upload pelo Mac (Chrome/anônimo/Safari, wifi do escritório e roteador do celular) nunca registrava: rupload.facebook.com dava 429 e a linha "Carregue o screencast" ficava cinza.
+- **Resolvido subindo pelo celular** (AirDrop dos 4 vídeos → Chrome do iPhone em "versão para desktop" → Análise do app → Solicitações). Lição: se o upload travar no Mac, ir direto pelo celular.
